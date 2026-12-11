@@ -1,0 +1,70 @@
+.wrap { position: relative; width: 100%; height: 100%; }
+.hit {
+  position: absolute; width: clamp(220px, 22vw, 320px); height: clamp(220px, 22vw, 320px); translate: -50% -50%;
+  pointer-events: none; overflow: visible; z-index: 2;
+}
+
+.shakeA { animation: shakeA 280ms cubic-bezier(.36,.07,.19,.97); }
+.shakeB { animation: shakeB 280ms cubic-bezier(.36,.07,.19,.97); }
+@keyframes shakeA {
+  10%, 90% { transform: translate(-2px, 1px); }
+  20%, 80% { transform: translate(4px, -2px); }
+  30%, 50%, 70% { transform: translate(-7px, 3px) rotate(-0.4deg); }
+  40%, 60% { transform: translate(7px, -3px) rotate(0.4deg); }
+}
+@keyframes shakeB {
+  10%, 90% { transform: translate(-2px, 1px); }
+  20%, 80% { transform: translate(4px, -2px); }
+  30%, 50%, 70% { transform: translate(-7px, 3px) rotate(-0.4deg); }
+  40%, 60% { transform: translate(7px, -3px) rotate(0.4deg); }
+}
+
+.ring {
+  fill: none; stroke: var(--c); stroke-width: 0.12;
+  transform-box: fill-box; transform-origin: center;
+  animation: ring 520ms ease-out forwards;
+}
+@keyframes ring {
+  from { transform: scale(0.2); opacity: 1; stroke-width: 0.35; }
+  to { transform: scale(2.6); opacity: 0; stroke-width: 0.04; }
+}
+
+.burst { animation: burst 950ms cubic-bezier(.2,1.6,.4,1) forwards; transform-origin: 0 0; }
+@keyframes burst {
+  0% { transform: scale(0) rotate(calc(var(--tilt) - 40deg)); opacity: 1; }
+  25% { transform: scale(1.35) rotate(var(--tilt)); }
+  40% { transform: scale(1.15) rotate(var(--tilt)); opacity: 1; }
+  80% { transform: scale(1.2) rotate(var(--tilt)); opacity: 1; }
+  100% { transform: scale(0.6) rotate(var(--tilt)) translateY(-0.6px); opacity: 0; }
+}
+.star { fill: var(--c); stroke: #fff; stroke-width: 0.1; stroke-linejoin: round; filter: drop-shadow(0 0 0.25px rgba(0,0,0,.6)); }
+.word {
+  font: 900 0.5px/1 system-ui, sans-serif; text-anchor: middle; fill: #fff; letter-spacing: -0.02px;
+  stroke: #1a1033; stroke-width: 0.14px; paint-order: stroke;
+}
+
+.flying {
+  fill: #ffd23f; stroke: #8a6a00; stroke-width: 0.06;
+  animation: fly 760ms cubic-bezier(.15,.7,.3,1) forwards;
+}
+@keyframes fly {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 0.8px)) scale(1); opacity: 0; }
+}
+
+.minus {
+  font: 900 0.7px/1 system-ui, sans-serif; text-anchor: middle; fill: #ff4d6d;
+  stroke: #1a1033; stroke-width: 0.12px; paint-order: stroke;
+  animation: minus 900ms ease-out forwards;
+}
+@keyframes minus {
+  0% { transform: translateY(0.4px); opacity: 0; }
+  20% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-1.2px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shakeA, .shakeB { animation: none; }
+  .burst, .ring, .flying, .minus { animation-duration: 1ms; }
+}

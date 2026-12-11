@@ -10,3 +10,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796952969 | MC-004 | 2D SVG board until MC-003 scene; HostView contract for MC-008 | Why: no scene or useHostGame yet
 - 1796953036 | MC-002 | dropCarried compartido en crowd.ts; node_modules real (symlink rompe Turbopack) | Why: monedas dentro de obstáculos atoraban bots
 - 1796953163 | MC-008 | logica pura exportada; hostNet por import dinamico | Why: vitest sin alias @/ y sin Supabase en tests
+- 1796954021 | MC-007 | claude-opus-5-5 effort low + fallbacks default; imports relativos a src | Why: un solo parser compartido

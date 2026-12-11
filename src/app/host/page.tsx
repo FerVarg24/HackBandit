@@ -21,7 +21,7 @@ export default function HostPage() {
   const log = useRef(new EventLog());
 
   useEffect(() => {
-    setOrigin(window.location.origin);
+    setOrigin(window.location.host);
     setLocal(new URLSearchParams(window.location.search).has('local'));
   }, []);
 

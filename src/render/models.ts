@@ -3,12 +3,12 @@ import * as THREE from 'three';
 import type { CrowdEventKind, Obstacle } from '@/shared/contract';
 
 export const PALETTE = {
-  background: '#1d1b3a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  background: '#8fd3ff', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   floorA: '#fff1d6', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   floorB: '#ffe3b3', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   border: '#5b4b8a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
-  skin: '#ffcf9e', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
-  legs: '#2b2d42', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  skin: '#c69c6d', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  legs: '#3b4cc0', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   commit: '#3fb950', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   coin: '#ffd60a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   laptopOff: '#8d99ae', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
@@ -25,7 +25,9 @@ export const PALETTE = {
   cup: '#ffffff', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   danger: '#ff4d6d', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   light: '#ffffff', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
-  ground: '#6b5b95', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  ground: '#5fa33a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  hair: '#3b2a1a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  eye: '#4a5bd6', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
 } as const;
 
 const unitBox = new THREE.BoxGeometry(1, 1, 1);
@@ -51,6 +53,16 @@ export function box(w: number, h: number, d: number, color: string, x = 0, y0 = 
   m.castShadow = true;
   m.receiveShadow = true;
   return m;
+}
+
+/** Como box() pero con material(es) de textura de bloque (uno, o seis caras: +x, -x, +y, -y, +z, -z). */
+export function block(w: number, h: number, d: number, m: THREE.Material | THREE.Material[], x = 0, y0 = 0, z = 0): THREE.Mesh {
+  const mesh = new THREE.Mesh(unitBox, m);
+  mesh.scale.set(w, h, d);
+  mesh.position.set(x, y0 + h / 2, z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
 }
 
 export function labelSprite(text: string, color: string, size = 0.5): THREE.Sprite {
@@ -105,21 +117,29 @@ export interface CharacterModel {
   ice: THREE.Mesh;
 }
 
-/** Personaje de 6 cajas (2 piernas, torso, cabeza, 2 ojos) + pila de commits + bloque de hielo. */
+/** Personaje tipo Steve: piernas, torso del color del slot, brazos, cabeza con pelo y ojos + pila de commits + hielo. */
 export function makeCharacter(color: string, name: string): CharacterModel {
   const root = new THREE.Group();
   const body = new THREE.Group();
-  body.add(box(0.16, 0.3, 0.18, PALETTE.legs, -0.12, 0, 0));
-  body.add(box(0.16, 0.3, 0.18, PALETTE.legs, 0.12, 0, 0));
-  body.add(box(0.5, 0.45, 0.32, color, 0, 0.3, 0));
-  body.add(box(0.42, 0.38, 0.38, PALETTE.skin, 0, 0.75, 0));
-  body.add(box(0.07, 0.09, 0.02, PALETTE.screenDark, -0.1, 0.9, 0.2));
-  body.add(box(0.07, 0.09, 0.02, PALETTE.screenDark, 0.1, 0.9, 0.2));
+  body.add(box(0.18, 0.36, 0.2, PALETTE.legs, -0.1, 0, 0));
+  body.add(box(0.18, 0.36, 0.2, PALETTE.legs, 0.1, 0, 0));
+  body.add(box(0.4, 0.42, 0.22, color, 0, 0.36, 0));
+  for (const sx of [-1, 1]) {
+    body.add(box(0.16, 0.42, 0.2, PALETTE.skin, sx * 0.28, 0.36, 0));
+    body.add(box(0.17, 0.14, 0.21, color, sx * 0.28, 0.64, 0));
+  }
+  body.add(box(0.42, 0.42, 0.42, PALETTE.skin, 0, 0.78, 0));
+  body.add(box(0.44, 0.1, 0.44, PALETTE.hair, 0, 1.18, 0));
+  body.add(box(0.44, 0.3, 0.06, PALETTE.hair, 0, 0.9, -0.2));
+  for (const sx of [-1, 1]) {
+    body.add(box(0.1, 0.06, 0.02, PALETTE.cup, sx * 0.1, 0.98, 0.21));
+    body.add(box(0.05, 0.06, 0.02, PALETTE.eye, sx * 0.075, 0.98, 0.22));
+  }
   root.add(body);
 
   const stack: THREE.Mesh[] = [];
   for (let i = 0; i < MAX_STACK; i++) {
-    const c = box(0.3, 0.12, 0.3, PALETTE.commit, 0, 1.45 + i * 0.14, 0);
+    const c = block(0.26, 0.26, 0.26, BLOCK.emerald(), 0, 1.45 + i * 0.28, 0);
     c.rotation.y = (i % 2) * 0.35;
     c.visible = false;
     root.add(c);
@@ -134,7 +154,7 @@ export function makeCharacter(color: string, name: string): CharacterModel {
   root.add(ice);
 
   const label = labelSprite(name, color, 0.3);
-  label.position.y = 1.25;
+  label.position.y = 1.38;
   label.name = 'label';
   root.add(label);
   root.scale.setScalar(1.5);
@@ -151,7 +171,8 @@ export interface LaptopModel {
 /** Laptop sobre una mesita del color del slot. La tapa gira para "cerrar la Mac". */
 export function makeLaptop(color: string): LaptopModel {
   const root = new THREE.Group();
-  root.add(box(1.1, 0.5, 0.8, color, 0, 0, 0));
+  root.add(block(1.1, 0.44, 0.8, BLOCK.planks(), 0, 0, 0));
+  root.add(box(1.12, 0.06, 0.82, color, 0, 0.44, 0));
   root.add(box(0.8, 0.05, 0.55, PALETTE.laptopOff, 0, 0.5, 0));
   const lid = new THREE.Group();
   lid.position.set(0, 0.55, -0.27);
@@ -169,40 +190,39 @@ export function makeLaptop(color: string): LaptopModel {
   return { root, lid, screen, noNet };
 }
 
-const coinMat = new THREE.MeshLambertMaterial({ color: PALETTE.coin, emissive: PALETTE.coinGlow, emissiveIntensity: 0.6 });
-
 export function makeCoin(): THREE.Mesh {
-  const m = new THREE.Mesh(coinGeo, coinMat);
-  m.rotation.z = Math.PI / 2;
-  m.scale.setScalar(1.4);
-  m.castShadow = true;
+  const m = block(0.34, 0.34, 0.34, BLOCK.gold());
+  m.position.y = 0;
+  m.geometry = unitBox;
   return m;
 }
 
-/** Obstáculo como rectángulo de tiles: (x, y) = esquina superior izquierda, w × h en tiles. */
+/** Obstáculo como rectángulo de tiles: (x, y) = esquina superior izquierda, w × h en tiles. Un bloque por tile. */
 export function makeObstacle(o: Obstacle): THREE.Group {
   const g = new THREE.Group();
-  g.position.set(o.x + o.w / 2, 0, o.y + o.h / 2);
-  switch (o.kind) {
-    case 'desk': {
-      g.add(box(o.w, 0.12, o.h, PALETTE.deskTop, 0, 0.6, 0));
-      const lx = o.w / 2 - 0.12;
-      const lz = o.h / 2 - 0.12;
-      for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.add(box(0.12, 0.6, 0.12, PALETTE.desk, sx * lx, 0, sz * lz));
-      break;
+  for (let ty = 0; ty < Math.ceil(o.h); ty++) {
+    for (let tx = 0; tx < Math.ceil(o.w); tx++) {
+      const x = o.x + tx + Math.min(1, o.w) / 2;
+      const z = o.y + ty + Math.min(1, o.h) / 2;
+      const w = Math.min(1, o.w), d = Math.min(1, o.h);
+      switch (o.kind) {
+        case 'desk': {
+          const top = BLOCK.planks();
+          g.add(block(w, 0.85, d, [top, top, BLOCK.log(), top, top, top], x, 0, z));
+          break;
+        }
+        case 'coffee': {
+          const c = BLOCK.cobble();
+          g.add(block(w, 1, d, [c, c, BLOCK.stone(), c, BLOCK.furnaceFront(), c], x, 0, z));
+          break;
+        }
+        case 'plug':
+          g.add(block(w * 0.8, 0.6, d * 0.8, BLOCK.redstone(), x, 0, z));
+          break;
+        default:
+          g.add(block(w, 1.2, d, BLOCK.bricks(), x, 0, z));
+      }
     }
-    case 'coffee':
-      g.add(box(o.w * 0.9, 0.9, o.h * 0.9, PALETTE.machine, 0, 0, 0));
-      g.add(box(0.3, 0.3, 0.3, PALETTE.cup, 0, 0.9, 0));
-      g.add(box(0.22, 0.05, 0.22, PALETTE.coffee, 0, 1.18, 0));
-      break;
-    case 'plug':
-      g.add(box(o.w * 0.7, 0.18, o.h * 0.7, PALETTE.legs, 0, 0, 0));
-      g.add(box(0.12, 0.1, 0.12, PALETTE.plug, -0.12, 0.18, 0));
-      g.add(box(0.12, 0.1, 0.12, PALETTE.plug, 0.12, 0.18, 0));
-      break;
-    default:
-      g.add(box(o.w, 1.2, o.h, PALETTE.wall, 0, 0, 0));
   }
   return g;
 }
@@ -242,6 +262,108 @@ export function disposeModels(): void {
   materials.clear();
   for (const t of textures) t.dispose();
   textures.length = 0;
+  disposeBlocks();
 }
 
 export { unitBox, coinGeo, discGeo };
+
+// ---------- Texturas de bloque estilo Minecraft (16×16 px, procedurales, filtro nearest) ----------
+
+type Painter = (px: (x: number, y: number, c: string) => void, rnd: () => number) => void;
+
+const cache = new Map<string, THREE.MeshLambertMaterial>();
+const created: THREE.Texture[] = [];
+
+function rng(seed: number) {
+  let s = seed >>> 0;
+  return () => ((s = (Math.imul(s ^ (s >>> 15), 0x2c1b3c6d) + 0x9e3779b9) >>> 0) / 0xffffffff);
+}
+
+function shade(hex: string, k: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * k)));
+  return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
+}
+
+function texture(key: string, paint: Painter): THREE.MeshLambertMaterial {
+  let m = cache.get(key);
+  if (m) return m;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 16;
+  const ctx = canvas.getContext('2d')!;
+  const px = (x: number, y: number, c: string) => { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); };
+  paint(px, rng([...key].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7)));
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.NearestFilter;
+  tex.generateMipmaps = false;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  created.push(tex);
+  m = new THREE.MeshLambertMaterial({ map: tex });
+  cache.set(key, m);
+  return m;
+}
+
+/** Ruido de un color base (cada píxel ±k). */
+const noise = (base: string, k = 0.18): Painter => (px, r) => {
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) px(x, y, shade(base, 1 - k + r() * 2 * k));
+};
+
+export const BLOCK = {
+  grassTop: () => texture('grassTop', noise('#5fa33a', 0.2)), // design-lint: ok (textura WebGL)
+  dirt: () => texture('dirt', (px, r) => {
+    noise('#866043', 0.15)(px, r); // design-lint: ok (textura WebGL)
+    for (let i = 0; i < 14; i++) px((r() * 16) | 0, (r() * 16) | 0, '#5d4029'); // design-lint: ok (textura WebGL)
+  }),
+  grassSide: () => texture('grassSide', (px, r) => {
+    noise('#866043', 0.15)(px, r); // design-lint: ok (textura WebGL)
+    for (let x = 0; x < 16; x++) {
+      const h = 3 + ((r() * 3) | 0);
+      for (let y = 0; y < h; y++) px(x, y, shade('#5fa33a', 0.85 + r() * 0.3)); // design-lint: ok (textura WebGL)
+    }
+  }),
+  planks: () => texture('planks', (px, r) => {
+    noise('#b8945f', 0.1)(px, r); // design-lint: ok (textura WebGL)
+    for (let x = 0; x < 16; x++) { px(x, 3, '#7a5f38'); px(x, 7, '#7a5f38'); px(x, 11, '#7a5f38'); px(x, 15, '#7a5f38'); } // design-lint: ok (textura WebGL)
+    for (const [x, y0] of [[4, 0], [11, 4], [6, 8], [13, 12]]) for (let y = y0; y < y0 + 3; y++) px(x, y, '#7a5f38'); // design-lint: ok (textura WebGL)
+  }),
+  log: () => texture('log', (px, r) => {
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) px(x, y, shade(x % 4 === 0 ? '#4a3620' : '#6b5133', 0.9 + r() * 0.2)); // design-lint: ok (textura WebGL)
+  }),
+  stone: () => texture('stone', noise('#8a8a8a', 0.14)), // design-lint: ok (textura WebGL)
+  cobble: () => texture('cobble', (px, r) => {
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const edge = (x + ((y >> 2) % 2) * 2) % 5 === 0 || y % 4 === 0;
+      px(x, y, shade(edge ? '#4f4f4f' : '#8f8f8f', 0.85 + r() * 0.3)); // design-lint: ok (textura WebGL)
+    }
+  }),
+  furnaceFront: () => texture('furnaceFront', (px, r) => {
+    noise('#7a7a7a', 0.12)(px, r); // design-lint: ok (textura WebGL)
+    for (let y = 9; y < 14; y++) for (let x = 4; x < 12; x++) px(x, y, y > 11 ? '#ff9a1f' : '#2b2b2b'); // design-lint: ok (textura WebGL)
+  }),
+  redstone: () => texture('redstone', (px, r) => {
+    noise('#a01010', 0.25)(px, r); // design-lint: ok (textura WebGL)
+    for (let i = 0; i < 10; i++) px((r() * 16) | 0, (r() * 16) | 0, '#ff3b3b'); // design-lint: ok (textura WebGL)
+  }),
+  gold: () => texture('gold', (px, r) => {
+    noise('#f5d33a', 0.12)(px, r); // design-lint: ok (textura WebGL)
+    for (let i = 0; i < 16; i++) { px(i, 0, '#fff6a8'); px(0, i, '#fff6a8'); px(i, 15, '#b8860b'); px(15, i, '#b8860b'); } // design-lint: ok (textura WebGL)
+  }),
+  emerald: () => texture('emerald', (px, r) => {
+    noise('#17dd62', 0.15)(px, r); // design-lint: ok (textura WebGL)
+    for (let i = 0; i < 16; i++) { px(i, 0, '#8dffb8'); px(0, i, '#8dffb8'); px(i, 15, '#0a7a35'); px(15, i, '#0a7a35'); } // design-lint: ok (textura WebGL)
+  }),
+  bricks: () => texture('bricks', (px, r) => {
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const mortar = y % 4 === 3 || (x + ((y >> 2) % 2) * 4) % 8 === 7;
+      px(x, y, shade(mortar ? '#5a5a5a' : '#7d7d7d', 0.9 + r() * 0.2)); // design-lint: ok (textura WebGL)
+    }
+  }),
+};
+
+export function disposeBlocks(): void {
+  for (const m of cache.values()) m.dispose();
+  cache.clear();
+  for (const t of created) t.dispose();
+  created.length = 0;
+}

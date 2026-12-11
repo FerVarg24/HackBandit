@@ -1,7 +1,7 @@
 // Agente C — escena three.js voxel isométrica. Solo LEE GameState; nunca lo muta.
 // render(state) puede llegar a TICK_HZ; el dibujo corre a 60 fps e interpola posiciones.
 import * as THREE from 'three';
-import { CROWD_ANNOUNCE_MS, MAP_H, MAP_W, SLOT_COLORS, type GameState, type Slot } from '@/shared/contract';
+import { CROWD_ANNOUNCE_MS, MAP_H, MAP_W, SLOT_COLORS, type GameState, type Slot, type Vec2 } from '@/shared/contract';
 import {
   BLOCK, MAX_STACK, PALETTE, bannerMesh, block, disposeModels, makeCharacter, makeCoin, makeHazard, makeLaptop, makeObstacle,
   type CharacterModel, type HazardModel, type LaptopModel,
@@ -9,6 +9,8 @@ import {
 
 export interface SceneHandle {
   render(state: GameState): void;
+  /** Posición del mapa (tiles) → píxeles dentro del elemento montado, a la altura del torso. */
+  project(pos: Vec2): Vec2;
   dispose(): void;
 }
 
@@ -283,8 +285,15 @@ export function mountScene(el: HTMLElement): SceneHandle {
   }
   raf = requestAnimationFrame(frameLoop);
 
+  const projected = new THREE.Vector3();
+  function project(pos: Vec2): Vec2 {
+    projected.set(pos.x, 1, pos.y).project(camera);
+    return { x: ((projected.x + 1) / 2) * el.clientWidth, y: ((1 - projected.y) / 2) * el.clientHeight };
+  }
+
   return {
     render,
+    project,
     dispose() {
       cancelAnimationFrame(raf);
       ro.disconnect();

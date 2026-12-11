@@ -1,7 +1,8 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { mountScene, type SceneHandle } from '@/render/scene';
 import { EventLog, type FeedItem } from '@/render/hud/feed';
+import { HitFx } from '@/render/hud/HitFx';
 import { GameHud, Toasts } from '@/render/hud/GameHud';
 import { Lobby } from '@/render/hud/Lobby';
 import { Results } from '@/render/hud/Results';
@@ -9,7 +10,7 @@ import s from '@/render/hud/hud.module.css';
 import type { HostView } from '@/render/hud/types';
 import { useHostGame } from '@/net/useHostGame';
 import { useLocalHost } from './useLocalHost';
-import type { GameState } from '@/shared/contract';
+import type { GameEvent, GameState, Vec2 } from '@/shared/contract';
 
 const TOAST_MS = 3_500;
 const MAX_TOASTS = 3;
@@ -69,7 +70,7 @@ function HostScreen({ view, origin, local }: { view: HostView; origin: string; l
       {view.phase === 'playing' && view.state && (
         <div className={s.game}>
           <div className={s.stage}>
-            <Board3D state={view.state} />
+            <Board3D state={view.state} events={view.events} />
             <Toasts items={toasts} />
           </div>
           <GameHud state={view.state} feed={feed} />
@@ -81,7 +82,7 @@ function HostScreen({ view, origin, local }: { view: HostView; origin: string; l
 }
 
 /** Escena voxel estilo Minecraft (three.js). render() en cada render del host; el dibujo interpola a 60 fps. */
-function Board3D({ state }: { state: GameState }) {
+function Board3D({ state, events }: { state: GameState; events: GameEvent[] }) {
   const el = useRef<HTMLDivElement>(null);
   const scene = useRef<SceneHandle | null>(null);
   useEffect(() => {
@@ -90,5 +91,10 @@ function Board3D({ state }: { state: GameState }) {
     return () => { sc.dispose(); scene.current = null; };
   }, []);
   useEffect(() => { scene.current?.render(state); });
-  return <div ref={el} className={s.board} style={{ width: '100%', height: 'calc(100dvh - 48px)' }} />;
+  const project = useCallback((pos: Vec2) => scene.current?.project(pos) ?? null, []);
+  return (
+    <HitFx state={state} events={events} project={project}>
+      <div ref={el} className={s.board} style={{ width: '100%', height: 'calc(100dvh - 48px)' }} />
+    </HitFx>
+  );
 }

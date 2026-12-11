@@ -41,3 +41,17 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 supabase/.temp
+.env
+.env.*
+.uak-env
+.claude/settings.local.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+.next/
+dist/
+.uak-shots/
+.env
+.uak-env

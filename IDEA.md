@@ -1,6 +1,41 @@
-# Merge Conflict (nombre provisional)
+# IDEA · Merge Conflict
 
-Party game voxel estilo Rubber Bandits / Crossy Road ambientado en un hackathon.
+> Challenge: build & ship a working game · Event: Supabase x Claude Builder Day CDMX, 2026-12-10 18:53–20:23. Tags: **[Decided]** · **[Recommended]** · **[To validate]**.
+
+## 0. Name and brand (fixed at T0)
+- Name: **Merge Conflict** (provisional) · repo: FerVarg24/HackBandit · domain: Vercel [To validate] · tagline: "Pushea tus commits antes del DEMO TIME".
+- Look: Crossy Road / Rubber Bandits / Minecraft — cubos de colores planos, cámara isométrica, paleta brillante. **[Decided]** Design lock SKIPPED by the human.
+
+## 1. One line
+For **la gente en un hackathon**, who **está 90 min mirando código sin nada que hacer juntos**, **Merge Conflict** lets them **jugar en una pantalla grande en segundos desde su laptop y sabotear desde el celular**, unlike **un party game cualquiera, que no sabe nada de tu repo**.
+Edge: Claude lee tu repo de GitHub y tus pushes en el juego anuncian TUS features reales ("Luis subió login con Google 🚀").
+
+## 2. Users
+| Persona | Moment | Need | Flow step |
+|---|---|---|---|
+| Jugador (4 máx) | En el lobby, con su laptop | Entrar rápido con nombre + GitHub y jugar con teclado | 1–4 |
+| Público | Viendo la pantalla grande | Participar sin jugar: lanzar eventos al líder | 5 |
+| Host (Fer) | Proyectando | Abrir lobby, arrancar partida, mostrar ganador | 1, 6 |
+
+## 3. Demo case
+Fer en /host, un juez en /play con su GitHub real, el público en /crowd. 1 humano + 3 bots si no hay más gente.
+
+## 4. Demo flow (≤ 6 steps, ≤ 3 min)
+| # | User does | Sees on screen | API | Prio |
+|---|---|---|---|---|
+| 1 | Host abre /host | Lobby con URL de /play y /crowd + jugadores conectados | `insert matches` | P0 |
+| 2 | Jugador entra a /play con nombre + GitHub | Aparece en el lobby; su laptop dice "Voltea a la pantalla grande 👀" | `rpc join_match` + Edge Fn `github-features` | P0 |
+| 3 | Host arranca; jugador se mueve con WASD | Su personaje voxel se mueve en vivo, bots compitiendo | Realtime Broadcast `control:{id}` | P0 |
+| 4 | Recoge commits y los lleva a su laptop | **Wow:** toast "Luis subió login con Google 🚀" con features que Claude sacó de su repo | engine `push` + `players.features` | P0 |
+| 5 | Público toca "Lluvia de pizza" en /crowd | Sombra sobre el líder → cae → se le caen los commits | `rpc request_crowd_event` + Realtime postgres_changes | P1 |
+| 6 | Llega DEMO TIME (2 min) | Pantalla de ganador | `insert results` | P0 |
+
+- Wow in one sentence: tu push en el juego anuncia una feature real de tu repo, leída por Claude · seconds until the wow: ~30.
+- Plan B: si la Edge Function o GitHub fallan → features de fallback hardcodeadas; si falla la red → `/host?local=1` con teclado.
+
+---
+
+# Anexo: diseño detallado (brief original del humano)
 Supabase x Claude Builder Day CDMX — 90 minutos, individual, repo público + Vercel.
 
 ## El juego

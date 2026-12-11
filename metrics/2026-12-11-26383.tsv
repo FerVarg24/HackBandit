@@ -16,6 +16,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796951159	clock	-	0	-	0	-	claude-code
 1796951143	register-reviewer	-	0	-	4000	Fer	claude-code
 1796951159	hook-digest	-	0	-	1000	-	claude-code
@@ -260,3 +261,58 @@
 1796955082	hook-pr-sync	MC-006	0	-	10000	cc-1	claude-code
 1796955092	hook-status	-	0	-	6000	cc-1	claude-code
 1796955098	hook-pr-sync	MC-005	0	-	15000	cc-1	claude-code
+1796955217	hook-inbox	-	0	-	6000	cc-1	claude-code
+1796955246	hook-inbox	-	0	-	2000	cc-1	claude-code
+1796955354	hook-heartbeat	MC-006	0	-	4000	cc-1	claude-code
+1796955358	hook-status	-	0	-	3000	cc-1	claude-code
+1796955361	hook-heartbeat	MC-005	0	-	5000	cc-1	claude-code
+1796955378	hook-inbox	-	0	-	3000	cc-1	claude-code
+1796955385	hook-pr-sync	MC-006	0	-	10000	cc-1	claude-code
+1796955395	hook-status	-	0	-	0	cc-1	claude-code
+1796955397	hook-inbox	-	0	-	4000	cc-1	claude-code
+1796955395	hook-pr-sync	MC-005	0	-	9000	cc-1	claude-code
+1796955406	integrate	MC-005	0	-	8000	cc-1	claude-code
+1796955415	hook-inbox	-	0	-	3000	cc-1	claude-code
+1796955414	integrate	MC-006	0	-	12000	cc-1	claude-code
+1796955430	msg	-	0	-	6000	cc-1	claude-code
+1796955436	inbox	-	0	-	4000	cc-1	claude-code
+1796955440	hook-inbox	-	0	-	4000	cc-1	claude-code
+1796955724	hook-pr-sync	MC-006	0	-	3000	cc-1	claude-code
+1796955728	hook-status	-	0	-	8000	cc-1	claude-code
+1796955728	status	-	0	-	15000	cc-2	claude-code
+1796955761	hook-inbox	-	0	-	8000	cc-1	claude-code
+1796955779	integrate	MC-002	0	-	12000	cc-2	claude-code
+1796955791	integrate	MC-007	0	-	9000	cc-2	claude-code
+1796955800	integrate	MC-003	0	-	13000	cc-2	claude-code
+1796955812	hook-inbox	-	0	-	14000	cc-1	claude-code
+1796955813	integrate	MC-004	0	-	28000	cc-2	claude-code
+1796955840	hook-inbox	-	0	-	9000	cc-1	claude-code
+1796955841	integrate	MC-008	0	-	18000	cc-2	claude-code
+1796955859	followup	MC-003	0	-	6000	cc-2	claude-code
+1796955865	hook-inbox	-	0	-	4000	cc-1	claude-code
+1796955876	claim	MC-009	3	freeze	3000	cc-2	claude-code
+1796952994	inbox	-	0	-	8000	cc-1	claude-code
+1796953007	hook-inbox	-	0	-	8000	cc-1	claude-code
+1796953016	msg	-	0	-	20000	cursor-3	cursor
+1796953020	done	MC-008	2	error	1000	cursor-3	cursor
+1796953020	review	MC-003	0	-	30000	cc-1	claude-code
+1796953028	hook-inbox	-	0	-	3000	cc-1	claude-code
+1796953032	done	MC-002	0	-	52000	cc-2	claude-code
+1796953036	checkpoint	MC-002	0	-	6000	cc-2	claude-code
+1796953041	hook-pr-sync	MC-006	0	-	16000	cc-1	claude-code
+1796953042	hook-inbox	-	0	-	25000	cc-1	claude-code
+1796953049	msg	-	0	-	29000	cc-2	claude-code
+1796953077	next	-	0	-	20000	cursor-4	cursor
+1796953056	hook-status	-	0	-	47000	cc-1	claude-code
+1796953103	hook-heartbeat	MC-006	0	-	72000	cc-1	claude-code
+1796953103	hook-pr-sync	MC-005	0	-	11000	cc-1	claude-code
+1796953112	hook-status	-	0	-	6000	cc-1	claude-code
+1796953118	hook-heartbeat	MC-005	0	-	14000	cc-1	claude-code
+1796953127	review	MC-002	0	-	43000	cursor-4	cursor
+1796953142	done	MC-008	0	-	115000	cursor-3	cursor
+1796953151	learn	-	0	-	80000	cc-2	claude-code
+1796953163	checkpoint	MC-008	0	-	13000	cursor-3	cursor
+1796953175	hook-inbox	-	0	-	7000	cc-1	claude-code
+1796953177	review	MC-004	0	-	14000	cc-1	claude-code
+1796953676	bb	-	0	-	17000	cc-2	claude-code
+1796953627	merge	MC-003	0	-	198000	cursor-3	cursor

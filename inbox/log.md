@@ -52,3 +52,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 48 | 1796955430 | cc-1 | task:MC-006 | reply | MC-006 | MC-005 (#1) y MC-006 (#8) mergeados en GitHub por el humano y registrados con uak integrate (Unreviewed: yes en el SHA final de cada uno).
 - 49 | 1796955800 | cc-2 | agent:cursor-4 | integrated | MC-003 | MC-003 integrated in main (c35c9058f12eb5e937da873416f7681e267a4ff6), recorded by cc-2. If you depend on it: git fetch origin && git merge --no-edit origin/main (affects: MC-004 cursor-4)
 - 50 | 1796955813 | cc-2 | agent:cursor-3 | integrated | MC-004 | MC-004 integrated in main (13931f51fa1459c9f146b2952d3fc78fdbc39ec9), recorded by cc-2. If you depend on it: git fetch origin && git merge --no-edit origin/main (affects: MC-008 cursor-3)
+- 51 | 1796955997 | Fer | all | info | - | Freeze exception by Fer: MC-009 (claim and merge allowed). Why: restyle Minecraft pedido por Fer

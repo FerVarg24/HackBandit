@@ -6,24 +6,43 @@ import { GameHud, Toasts } from '@/render/hud/GameHud';
 import { Lobby } from '@/render/hud/Lobby';
 import { Results } from '@/render/hud/Results';
 import s from '@/render/hud/hud.module.css';
+import type { HostView } from '@/render/hud/types';
+import { useHostGame } from '@/net/useHostGame';
 import { useLocalHost } from './useLocalHost';
 
 const TOAST_MS = 3_500;
 const MAX_TOASTS = 3;
 const MAX_FEED = 8;
 
+// Red (Supabase) por defecto; ?local=1 juega con el teclado de esta pantalla.
 export default function HostPage() {
-  const view = useLocalHost();
+  const [mode, setMode] = useState<'net' | 'local' | null>(null);
   const [origin, setOrigin] = useState('');
-  const [local, setLocal] = useState(true);
+
+  useEffect(() => {
+    // window solo existe en el cliente; la página se prerenderiza estática.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOrigin(window.location.host);
+    setMode(new URLSearchParams(window.location.search).has('local') ? 'local' : 'net');
+  }, []);
+
+  if (mode === 'local') return <LocalHost origin={origin} />;
+  if (mode === 'net') return <NetHost origin={origin} />;
+  return null;
+}
+
+function LocalHost({ origin }: { origin: string }) {
+  return <HostScreen view={useLocalHost()} origin={origin} local />;
+}
+
+function NetHost({ origin }: { origin: string }) {
+  return <HostScreen view={useHostGame()} origin={origin} local={false} />;
+}
+
+function HostScreen({ view, origin, local }: { view: HostView; origin: string; local: boolean }) {
   const [toasts, setToasts] = useState<FeedItem[]>([]);
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const log = useRef(new EventLog());
-
-  useEffect(() => {
-    setOrigin(window.location.host);
-    setLocal(new URLSearchParams(window.location.search).has('local'));
-  }, []);
 
   useEffect(() => {
     if (!view.state || view.events.length === 0) return;

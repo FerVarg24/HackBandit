@@ -1,0 +1,11 @@
+# cursor-4
+Agent: cursor-4
+Started: 1796952039
+Events: 1
+Events-Since-Checkpoint: 1
+Checkpoints: 0
+Sessions: 1
+Last-Checkpoint: 0
+Human: FerVarg24
+Last-Session: cursor-4-1796952035
+Updated: 1796952039

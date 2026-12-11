@@ -1,9 +1,9 @@
 # STATE
 
 Phase: execution
-Updated: 1796952005
-AVAILABLE: MC-002 MC-004 MC-006 MC-007 MC-008 
-CLAIMED: MC-001 MC-003 MC-005 
+Updated: 1796952039
+AVAILABLE: MC-002 MC-006 MC-007 MC-008 
+CLAIMED: MC-001 MC-003 MC-004 MC-005 
 BLOCKED: -
 REVIEW: -
 INTEGRATED: -
@@ -12,6 +12,7 @@ CANCELLED: -
 Claims (first 24; status --task ID shows detail):
 MC-001 | CLAIMED | cc-2 | until 1796954652
 MC-003 | CLAIMED | cursor-3 | until 1796954705
+MC-004 | CLAIMED | cursor-4 | until 1796954739
 MC-005 | CLAIMED | cc-1 | until 1796954555
 
 Blockers: BLOCKED tasks; use status --task ID --summary.

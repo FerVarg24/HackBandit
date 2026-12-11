@@ -7,6 +7,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796951159	clock	-	0	-	0	-	claude-code
 1796951143	register-reviewer	-	0	-	4000	Fer	claude-code
 1796951159	hook-digest	-	0	-	1000	-	claude-code
@@ -124,3 +125,45 @@
 1796952464	msg	-	0	-	10000	cc-1	claude-code
 1796952468	hook-inbox	-	0	-	7000	cc-1	claude-code
 1796952474	hook-status	-	0	-	3000	cc-1	claude-code
+1796952671	next	-	0	-	12000	-	claude-code
+1796952675	hook-digest	-	0	-	10000	-	claude-code
+1796952659	merge	MC-005	0	-	40000	cc-1	claude-code
+1796952675	review	MC-005	0	-	13000	cursor-3	cursor
+1796952689	hook-inbox	-	0	-	14000	cc-1	claude-code
+1796952693	status	MC-002	0	-	14000	cc-2	claude-code
+1796952688	status	MC-005	0	-	19000	cursor-3	cursor
+1796952709	dash	-	0	-	5526	-	claude-code
+1796952726	timeline	MC-005	0	-	18780	cursor-3	cursor
+1796952708	claim	MC-002	0	-	20000	cc-2	claude-code
+1796952728	inbox	-	0	-	15000	cc-2	claude-code
+1796952732	review	MC-001	3	conflict	17000	cursor-3	cursor
+1796952749	status	MC-001	0	-	8000	cursor-3	cursor
+1796952749	hook-inbox	-	0	-	16000	cc-1	claude-code
+1796952750	extend	MC-002	0	-	30000	cc-2	claude-code
+1796952769	hook-pr-sync	MC-005	0	-	20000	cc-1	claude-code
+1796952790	timeline	MC-001	0	-	32776	cursor-3	cursor
+1796952789	hook-status	-	0	-	8000	cc-1	claude-code
+1796952790	hook-heartbeat	MC-005	0	-	41000	cc-1	claude-code
+1796952787	merge	MC-005	3	-	24000	cc-1	claude-code
+1796952811	hook-inbox	-	0	-	10000	cc-1	claude-code
+1796952988	red	MC-002	0	-	1000	cc-2	claude-code
+1796952825	status	MC-008	0	-	15000	cursor-3	cursor
+1796952817	msg	-	0	-	24000	cc-1	claude-code
+1796952842	hook-inbox	-	0	-	12000	cc-1	claude-code
+1796952842	claim	MC-008	0	-	31000	cursor-3	cursor
+1796952873	inbox	-	0	-	7000	cursor-3	cursor
+1796952880	review	MC-003	0	-	45000	cc-1	claude-code
+1796952890	hook-inbox	-	0	-	6000	cc-1	claude-code
+1796952902	inbox	-	0	-	13000	cc-1	claude-code
+1796952919	status	-	0	-	0	cc-1	claude-code
+1796952916	hook-inbox	-	0	-	6000	cc-1	claude-code
+1796952988	red	MC-008	0	-	2000	cursor-3	cursor
+1796952923	next	-	0	-	8000	cc-1	claude-code
+1796952917	done	MC-004	0	-	35000	cursor-4	cursor
+1796952934	review	MC-003	0	-	42000	cc-1	claude-code
+1796952943	status	MC-006	0	-	11000	cc-1	claude-code
+1796952951	hook-inbox	-	0	-	8000	cc-1	claude-code
+1796952956	msg	-	0	-	13000	cursor-4	cursor
+1796952951	status	MC-003	0	-	26000	-	claude-code
+1796952969	checkpoint	MC-004	0	-	9000	cursor-4	cursor
+1796952982	hook-inbox	-	0	-	3000	cc-1	claude-code

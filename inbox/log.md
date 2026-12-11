@@ -3,3 +3,4 @@
 Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to | kind | task | text
 
 - 1 | 1796952214 | cc-2 | all | review | MC-001 | MC-001 ready for review: https://github.com/FerVarg24/HackBandit/pull/2 (SHA aab35b0202bf016393300c746a39f130a66e25ea). First free agent: /uak-review MC-001
+- 2 | 1796952231 | cc-2 | task:MC-004 | contract | MC-001 | aab35b0 · GameEngine sin cambios de forma; state.obstacles ahora trae mesas/café/enchufes y las laptops 2-3 quedan en y+1.5 · dibuja desde state, no hardcodees posiciones · aab35b0 is on origin/feat/mc-001 (not on main yet): git show origin/feat/mc-001:PATH

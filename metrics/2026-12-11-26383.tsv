@@ -6,6 +6,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796951159	clock	-	0	-	0	-	claude-code
 1796951143	register-reviewer	-	0	-	4000	Fer	claude-code
 1796951159	hook-digest	-	0	-	1000	-	claude-code
@@ -98,3 +99,28 @@
 1796952361	review	MC-005	0	-	9000	cc-2	claude-code
 1796952477	inbox	-	0	-	4000	cc-1	claude-code
 1796952478	merge	MC-001	0	-	49000	cc-2	claude-code
+1796952501	inbox	-	0	-	16000	cc-1	claude-code
+1796952519	hook-inbox	-	0	-	8000	cc-1	claude-code
+1796952675	bb	-	0	-	22000	cc-2	claude-code
+1796952558	inbox	-	0	-	8000	cursor-3	cursor
+1796952582	done	MC-003	2	error	0	cursor-3	cursor
+1796952633	done	MC-003	0	-	14000	cursor-3	cursor
+1796952625	merge	MC-005	0	-	26000	cc-1	claude-code
+1796952639	hook-inbox	-	0	-	4000	cc-1	claude-code
+1796952643	checkpoint	MC-003	0	-	6000	cursor-3	cursor
+1796952649	next	-	0	-	1000	cursor-3	cursor
+1796952675
+1796952657	next	-	1	-	1000	cursor-3	cursor
+1796952661	integrate	MC-001	0	-	28000	cc-2	claude-code
+1796952382	status	MC-005	0	-	4000	cc-2	claude-code
+1796952387	review	MC-001	0	-	25000	cc-1	claude-code
+1796952393	hook-inbox	-	0	-	4000	cc-1	claude-code
+1796952412	review	MC-005	0	-	7000	cc-2	claude-code
+1796952427	status	-	0	-	0	cc-2	claude-code
+1796952443	hook-inbox	-	0	-	7000	cc-1	claude-code
+1796952436	heartbeat	MC-001	0	-	14000	cc-2	claude-code
+1796952456	msg	-	0	-	9000	cc-1	claude-code
+1796952464	hook-pr-sync	MC-005	0	-	9000	cc-1	claude-code
+1796952464	msg	-	0	-	10000	cc-1	claude-code
+1796952468	hook-inbox	-	0	-	7000	cc-1	claude-code
+1796952474	hook-status	-	0	-	3000	cc-1	claude-code

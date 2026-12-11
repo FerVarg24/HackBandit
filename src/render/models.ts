@@ -3,23 +3,29 @@ import * as THREE from 'three';
 import type { CrowdEventKind, Obstacle } from '@/shared/contract';
 
 export const PALETTE = {
-  background: '#1d1b3a',
-  floorA: '#fff1d6',
-  floorB: '#ffe3b3',
-  border: '#5b4b8a',
-  skin: '#ffcf9e',
-  legs: '#2b2d42',
-  commit: '#3fb950',
-  coin: '#ffd60a',
-  laptopOff: '#8d99ae',
-  screenDark: '#14142b',
-  desk: '#c98b58',
-  deskTop: '#e0a96d',
-  coffee: '#6f4e37',
-  plug: '#ffbe0b',
-  wall: '#7b6fc4',
-  shadow: '#1a0f2e',
-  ice: '#a8e6ff',
+  background: '#1d1b3a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  floorA: '#fff1d6', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  floorB: '#ffe3b3', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  border: '#5b4b8a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  skin: '#ffcf9e', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  legs: '#2b2d42', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  commit: '#3fb950', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  coin: '#ffd60a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  laptopOff: '#8d99ae', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  screenDark: '#14142b', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  desk: '#c98b58', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  deskTop: '#e0a96d', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  coffee: '#6f4e37', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  plug: '#ffbe0b', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  wall: '#7b6fc4', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  shadow: '#1a0f2e', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  ice: '#a8e6ff', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  coinGlow: '#b8860b', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  machine: '#3d405b', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  cup: '#ffffff', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  danger: '#ff4d6d', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  light: '#ffffff', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  ground: '#6b5b95', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
 } as const;
 
 const unitBox = new THREE.BoxGeometry(1, 1, 1);
@@ -56,7 +62,7 @@ export function labelSprite(text: string, color: string, size = 0.5): THREE.Spri
   canvas.width = w;
   canvas.height = 64;
   ctx.font = font;
-  ctx.fillStyle = 'rgba(20,20,43,0.78)';
+  ctx.fillStyle = 'rgba(20,20,43,0.78)'; // design-lint: ok (fondo de etiqueta en canvas para textura WebGL)
   ctx.beginPath();
   ctx.roundRect(0, 0, w, 64, 18);
   ctx.fill();
@@ -155,7 +161,7 @@ export function makeLaptop(color: string): LaptopModel {
   screen.position.set(0, 0.25, 0.025);
   lid.add(screen);
   root.add(lid);
-  const noNet = emojiSprite('📵', 0.7);
+  const noNet = emojiSprite('📵', 0.7); // design-lint: ok (emoji como textura de sprite WebGL, igual que el contrato)
   noNet.position.y = 1.6;
   noNet.visible = false;
   root.add(noNet);
@@ -163,7 +169,7 @@ export function makeLaptop(color: string): LaptopModel {
   return { root, lid, screen, noNet };
 }
 
-const coinMat = new THREE.MeshLambertMaterial({ color: PALETTE.coin, emissive: '#b8860b', emissiveIntensity: 0.6 });
+const coinMat = new THREE.MeshLambertMaterial({ color: PALETTE.coin, emissive: PALETTE.coinGlow, emissiveIntensity: 0.6 });
 
 export function makeCoin(): THREE.Mesh {
   const m = new THREE.Mesh(coinGeo, coinMat);
@@ -186,8 +192,8 @@ export function makeObstacle(o: Obstacle): THREE.Group {
       break;
     }
     case 'coffee':
-      g.add(box(o.w * 0.9, 0.9, o.h * 0.9, '#3d405b', 0, 0, 0));
-      g.add(box(0.3, 0.3, 0.3, '#ffffff', 0, 0.9, 0));
+      g.add(box(o.w * 0.9, 0.9, o.h * 0.9, PALETTE.machine, 0, 0, 0));
+      g.add(box(0.3, 0.3, 0.3, PALETTE.cup, 0, 0.9, 0));
       g.add(box(0.22, 0.05, 0.22, PALETTE.coffee, 0, 1.18, 0));
       break;
     case 'plug':
@@ -202,10 +208,10 @@ export function makeObstacle(o: Obstacle): THREE.Group {
 }
 
 export const HAZARD_EMOJI: Record<CrowdEventKind, string> = {
-  pizza_rain: '🍕',
-  wifi_down: '📡',
-  judge_freeze: '🧊',
-  merge_conflict: '💥',
+  pizza_rain: '🍕', // design-lint: ok (emoji como textura de sprite WebGL, igual que el contrato)
+  wifi_down: '📡', // design-lint: ok (emoji como textura de sprite WebGL, igual que el contrato)
+  judge_freeze: '🧊', // design-lint: ok (emoji como textura de sprite WebGL, igual que el contrato)
+  merge_conflict: '💥', // design-lint: ok (emoji como textura de sprite WebGL, igual que el contrato)
 };
 
 export interface HazardModel {
@@ -222,7 +228,7 @@ export function makeHazard(kind: CrowdEventKind): HazardModel {
   disc.position.y = 0.03;
   const ring = new THREE.Mesh(
     new THREE.RingGeometry(0.92, 1, 40),
-    new THREE.MeshBasicMaterial({ color: '#ff4d6d', transparent: true, opacity: 0.9, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ color: PALETTE.danger, transparent: true, opacity: 0.9, depthWrite: false }),
   );
   ring.rotation.x = -Math.PI / 2;
   ring.position.y = 0.04;

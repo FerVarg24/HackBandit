@@ -34,8 +34,8 @@ export function mountScene(el: HTMLElement): SceneHandle {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(PALETTE.background);
 
-  scene.add(new THREE.HemisphereLight('#ffffff', '#6b5b95', 1.6));
-  const sun = new THREE.DirectionalLight('#ffffff', 2.2);
+  scene.add(new THREE.HemisphereLight(PALETTE.light, PALETTE.ground, 1.6));
+  const sun = new THREE.DirectionalLight(PALETTE.light, 2.2);
   sun.position.set(MAP_W / 2 - 8, 18, MAP_H / 2 + 10);
   sun.target.position.set(MAP_W / 2, 0, MAP_H / 2);
   sun.castShadow = true;

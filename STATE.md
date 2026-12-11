@@ -1,9 +1,9 @@
 # STATE
 
 Phase: execution
-Updated: 1796953685
-AVAILABLE: MC-007 
-CLAIMED: MC-006 
+Updated: 1796953738
+AVAILABLE: -
+CLAIMED: MC-006 MC-007 
 BLOCKED: -
 REVIEW: MC-002 MC-003 MC-004 MC-005 MC-008 
 INTEGRATED: MC-001 
@@ -15,6 +15,7 @@ MC-003 | REVIEW | cursor-3 | until 1796967830
 MC-004 | REVIEW | cursor-4 | until 1796967369
 MC-005 | REVIEW | cc-1 | until 1796967518
 MC-006 | CLAIMED | cc-1 | until 1796955803
+MC-007 | CLAIMED | cc-2 | until 1796956438
 MC-008 | REVIEW | cursor-3 | until 1796967563
 
 Blockers: BLOCKED tasks; use status --task ID --summary.

@@ -1,15 +1,16 @@
 # STATE
 
 Phase: feature freeze; authorized fixes, rehearsal and submission only
-Updated: 1796955997
-AVAILABLE: MC-009 
-CLAIMED: -
+Updated: 1796956016
+AVAILABLE: -
+CLAIMED: MC-009 
 BLOCKED: -
 REVIEW: -
 INTEGRATED: MC-001 MC-002 MC-003 MC-004 MC-005 MC-006 MC-007 MC-008 
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
+MC-009 | CLAIMED | cc-2 | until 1796958716
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):

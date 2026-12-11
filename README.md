@@ -4,7 +4,7 @@ Party game voxel para hackathons: junta monedas **commit**, llévalas a TU lapto
 
 Hecho en el Supabase x Claude Builder Day CDMX (90 min).
 
-**Jugar:** `<link de Vercel>`
+**Jugar:** https://hack-bandit.vercel.app (pantalla grande: `/host` · jugadores: `/play` · público: `/crowd`)
 
 ## Cómo jugar
 1. **Pantalla grande** → abre `/host`. Muestra el lobby con los links.

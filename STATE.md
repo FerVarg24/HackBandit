@@ -1,7 +1,7 @@
 # STATE
 
 Phase: feature freeze; authorized fixes, rehearsal and submission only
-Updated: 1796955354
+Updated: 1796955361
 AVAILABLE: -
 CLAIMED: MC-006 
 BLOCKED: -
@@ -13,7 +13,7 @@ Claims (first 24; status --task ID shows detail):
 MC-002 | REVIEW | cc-2 | until 1796967776
 MC-003 | REVIEW | cursor-3 | until 1796967830
 MC-004 | REVIEW | cursor-4 | until 1796967369
-MC-005 | REVIEW | cc-1 | until 1796967518
+MC-005 | REVIEW | cc-1 | until 1796969761
 MC-006 | CLAIMED | cc-1 | until 1796958054
 MC-007 | REVIEW | cc-2 | until 1796968421
 MC-008 | REVIEW | cursor-3 | until 1796968256

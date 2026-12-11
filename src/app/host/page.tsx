@@ -1,40 +1,61 @@
 'use client';
-// Agente C es dueño de esta página (render + HUD). Integración de red: hostNet (A). Motor: engine (B).
-// ?local=1 → juegas el slot 0 con el teclado de esta misma pantalla (sin Supabase), para probar B + C.
 import { useEffect, useRef, useState } from 'react';
-import { engine } from '@/game/engine';
-import { EMPTY_INPUT, TICK_HZ, type GameState, type InputKey, type InputSnapshot, type Slot } from '@/shared/contract';
+import { Board2D } from '@/render/hud/Board2D';
+import { EventLog, type FeedItem } from '@/render/hud/feed';
+import { GameHud, Toasts } from '@/render/hud/GameHud';
+import { Lobby } from '@/render/hud/Lobby';
+import { Results } from '@/render/hud/Results';
+import s from '@/render/hud/hud.module.css';
+import { useLocalHost } from './useLocalHost';
 
-const KEYMAP: Record<string, InputKey> = {
-  KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left',
-  KeyD: 'right', ArrowRight: 'right', Space: 'action', KeyE: 'sabotage',
-};
+const TOAST_MS = 3_500;
+const MAX_TOASTS = 3;
+const MAX_FEED = 8;
 
 export default function HostPage() {
-  const [state, setState] = useState<GameState | null>(null);
-  const localInput = useRef<InputSnapshot>({ ...EMPTY_INPUT });
+  const view = useLocalHost();
+  const [origin, setOrigin] = useState('');
+  const [local, setLocal] = useState(true);
+  const [toasts, setToasts] = useState<FeedItem[]>([]);
+  const [feed, setFeed] = useState<FeedItem[]>([]);
+  const log = useRef(new EventLog());
 
   useEffect(() => {
-    const s = engine.createGame([{ id: 'local', slot: 0, name: 'Tú', github: null, features: [] }]);
-    const down = (e: KeyboardEvent) => { const k = KEYMAP[e.code]; if (k) localInput.current[k] = true; };
-    const up = (e: KeyboardEvent) => { const k = KEYMAP[e.code]; if (k) localInput.current[k] = false; };
-    window.addEventListener('keydown', down);
-    window.addEventListener('keyup', up);
-    const id = setInterval(() => {
-      if (s.phase !== 'playing') return;
-      const inputs = {} as Record<Slot, InputSnapshot>;
-      for (const p of s.players) inputs[p.slot] = p.isBot ? engine.botInput(s, p.slot) : localInput.current;
-      engine.step(s, inputs, 1000 / TICK_HZ);
-      setState({ ...s });
-    }, 1000 / TICK_HZ);
-    return () => { clearInterval(id); window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); };
+    setOrigin(window.location.origin);
+    setLocal(new URLSearchParams(window.location.search).has('local'));
   }, []);
 
-  if (!state) return null;
+  useEffect(() => {
+    if (!view.state || view.events.length === 0) return;
+    const out = log.current.ingest(view.state, view.events);
+    if (out.toasts.length) {
+      setToasts((t) => [...out.toasts, ...t].slice(0, MAX_TOASTS));
+      const ids = new Set(out.toasts.map((t) => t.id));
+      setTimeout(() => setToasts((t) => t.filter((x) => !ids.has(x.id))), TOAST_MS);
+    }
+    if (out.feed.length) setFeed((f) => [...out.feed.reverse(), ...f].slice(0, MAX_FEED));
+  }, [view.events, view.state]);
+
+  const restart = () => {
+    log.current.reset();
+    setToasts([]);
+    setFeed([]);
+    view.restart();
+  };
+
   return (
-    <main style={{ fontFamily: 'monospace', padding: 16 }}>
-      <h2>HOST (debug) — {Math.ceil((state.endsAt - state.now) / 1000)}s</h2>
-      <pre>{state.players.map((p) => `${p.name} (${p.pos.x.toFixed(1)}, ${p.pos.y.toFixed(1)}) carry=${p.carrying} pushed=${p.pushed}`).join('\n')}</pre>
+    <main className={s.root}>
+      {view.phase === 'lobby' && <Lobby origin={origin} players={view.players} local={local} onStart={view.start} />}
+      {view.phase === 'playing' && view.state && (
+        <div className={s.game}>
+          <div className={s.stage}>
+            <Board2D state={view.state} />
+            <Toasts items={toasts} />
+          </div>
+          <GameHud state={view.state} feed={feed} />
+        </div>
+      )}
+      {view.phase === 'results' && view.state && <Results state={view.state} onRestart={restart} />}
     </main>
   );
 }

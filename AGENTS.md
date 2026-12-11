@@ -15,3 +15,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Merge Conflict — reglas del sprint
+Lee `PLAN.md` (reparto y carpetas) y `src/shared/contract.ts` (CONTRATO) antes de tocar código. Toca solo tus carpetas. Commits chicos y frecuentes, `git pull --rebase` antes de `git push`, `npm run build` debe pasar.

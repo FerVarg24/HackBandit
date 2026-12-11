@@ -10,7 +10,18 @@ import {
 } from '../shared/contract';
 import type { HostNet, ResultIn } from './hostNet';
 
-const MAX_EVENTS = 30;
+export interface LobbyEntry {
+  id: string;
+  slot: Slot;
+  name: string;
+  github: string | null;
+  features: string[];
+  featuresStatus: PlayerRow['features_status'];
+}
+
+export function toLobbyEntry(p: PlayerRow): LobbyEntry {
+  return { id: p.id, slot: p.slot, name: p.name, github: p.github, features: p.features, featuresStatus: p.features_status };
+}
 
 export function applyInput(snap: InputSnapshot, msg: InputMsg): void {
   if (msg.key in snap) snap[msg.key] = msg.down;
@@ -83,9 +94,9 @@ const emptyInputs = (): Record<Slot, InputSnapshot> => ({
 
 export interface HostGame {
   phase: Phase;
-  players: PlayerRow[]; // lobby
+  players: LobbyEntry[]; // lobby
   state: GameState | null;
-  events: GameEvent[]; // últimos MAX_EVENTS
+  events: GameEvent[]; // lote del último tick (arreglo nuevo en cada tick)
   matchId: string | null;
   error: string | null; // red caída: start() igual juega con bots
   start(): void;
@@ -94,7 +105,7 @@ export interface HostGame {
 
 export function useHostGame(): HostGame {
   const [phase, setPhase] = useState<Phase>('lobby');
-  const [players, setPlayers] = useState<PlayerRow[]>([]);
+  const [players, setPlayers] = useState<LobbyEntry[]>([]);
   const [state, setState] = useState<GameState | null>(null);
   const [events, setEvents] = useState<GameEvent[]>([]);
   const [matchId, setMatchId] = useState<string | null>(null);
@@ -106,6 +117,7 @@ export function useHostGame(): HostGame {
   const slotById = useRef(new Map<string, Slot>());
   const inputs = useRef(emptyInputs());
   const pendingMsg = useRef(new Map<Slot, string>());
+  const crowdEvents = useRef<GameEvent[]>([]);
   const loop = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const stopLoop = () => {
@@ -120,7 +132,7 @@ export function useHostGame(): HostGame {
         onPlayers(ps) {
           lobby.current = ps;
           slotById.current = new Map(ps.map((p) => [p.id, p.slot]));
-          setPlayers(ps);
+          setPlayers(ps.map(toLobbyEntry));
         },
         onInput(id, msg) {
           const slot = slotById.current.get(id);
@@ -134,7 +146,7 @@ export function useHostGame(): HostGame {
           const g = game.current;
           if (!g || g.phase !== 'playing') return;
           const evs = engine.addCrowdEvent(g, { id: row.id, kind: row.kind, power: row.power, targetSlot: row.target_slot });
-          if (evs.length) setEvents((prev) => [...prev, ...evs].slice(-MAX_EVENTS));
+          crowdEvents.current.push(...evs);
         },
       }))
       .then((n) => {
@@ -158,6 +170,7 @@ export function useHostGame(): HostGame {
     game.current = g;
     inputs.current = emptyInputs();
     pendingMsg.current.clear();
+    crowdEvents.current = [];
     const allow = createThrottle(1000 / PRIVATE_UPDATE_HZ);
     void net.current?.startMatch();
     setEvents([]);
@@ -174,7 +187,9 @@ export function useHostGame(): HostGame {
           if (m) pendingMsg.current.set(p.slot, m);
         }
       }
-      if (evs.length) setEvents((prev) => [...prev, ...evs].slice(-MAX_EVENTS));
+      const batch = [...crowdEvents.current, ...evs];
+      crowdEvents.current = [];
+      setEvents(batch);
 
       const over = g.phase !== 'playing';
       const now = Date.now();

@@ -53,3 +53,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 49 | 1796955800 | cc-2 | agent:cursor-4 | integrated | MC-003 | MC-003 integrated in main (c35c9058f12eb5e937da873416f7681e267a4ff6), recorded by cc-2. If you depend on it: git fetch origin && git merge --no-edit origin/main (affects: MC-004 cursor-4)
 - 50 | 1796955813 | cc-2 | agent:cursor-3 | integrated | MC-004 | MC-004 integrated in main (13931f51fa1459c9f146b2952d3fc78fdbc39ec9), recorded by cc-2. If you depend on it: git fetch origin && git merge --no-edit origin/main (affects: MC-008 cursor-3)
 - 51 | 1796955997 | Fer | all | info | - | Freeze exception by Fer: MC-009 (claim and merge allowed). Why: restyle Minecraft pedido por Fer
+- 52 | 1796956128 | cc-2 | human | human | MC-009 | MC-009: Paths extended by cc-2: src/app/host/page.tsx · montar la escena 3D en vez de Board2D

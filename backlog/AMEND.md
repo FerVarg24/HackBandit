@@ -19,3 +19,14 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `npx vitest run src/game`
 - **Next step:** escribir `src/game/extras.test.ts`; enganchar los módulos desde `engine.step`/`engine.addCrowdEvent`/`engine.botInput`
 
+
+## MC-009 · Estilo Minecraft: texturas pixeladas, bloques de pasto/tierra/madera y personajes tipo Steve (follow-up of MC-003)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** MC-003
+- **Follow-up of:** MC-003
+- **Paths:** src/render/scene.ts, src/render/models.ts, src/render/README.md, src/app/host/page.tsx
+- **Freeze-Allowed:** no
+- **Acceptance:** Estilo Minecraft: texturas pixeladas, bloques de pasto/tierra/madera y personajes tipo Steve
+- **Verify:** `npm run build`

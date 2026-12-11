@@ -1,11 +1,11 @@
 # cc-2
 Agent: cc-2
 Started: 1796951952
-Events: 1
-Events-Since-Checkpoint: 1
-Checkpoints: 0
+Events: 2
+Events-Since-Checkpoint: 0
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1796952175
 Human: FerVarg24
 Last-Session: cc-2-1796951951
-Updated: 1796951952
+Updated: 1796952175

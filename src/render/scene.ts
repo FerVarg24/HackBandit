@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { CROWD_ANNOUNCE_MS, MAP_H, MAP_W, SLOT_COLORS, type GameState, type Slot } from '@/shared/contract';
 import {
-  MAX_STACK, PALETTE, box, disposeModels, makeCharacter, makeCoin, makeHazard, makeLaptop, makeObstacle,
+  BLOCK, MAX_STACK, PALETTE, disposeModels, makeCharacter, makeCoin, makeHazard, makeLaptop, makeObstacle,
   type CharacterModel, type HazardModel, type LaptopModel,
 } from './models';
 
@@ -45,24 +45,24 @@ export function mountScene(el: HTMLElement): SceneHandle {
   sun.shadow.bias = -0.0005;
   scene.add(sun, sun.target);
 
-  // Piso: un voxel por tile, en damero, sobre un marco.
-  const floor = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.2, 1), new THREE.MeshLambertMaterial(), MAP_W * MAP_H);
+  // Piso: un bloque de pasto por tile (costados de tierra), con leve variación de tono.
+  const side = BLOCK.grassSide();
+  const floor = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(1, 1, 1), [side, side, BLOCK.grassTop(), BLOCK.dirt(), side, side], MAP_W * MAP_H,
+  );
   const tmp = new THREE.Object3D();
-  const colA = new THREE.Color(PALETTE.floorA);
-  const colB = new THREE.Color(PALETTE.floorB);
+  const tint = new THREE.Color();
   for (let y = 0, i = 0; y < MAP_H; y++) {
     for (let x = 0; x < MAP_W; x++, i++) {
-      tmp.position.set(x + 0.5, -0.1, y + 0.5);
+      tmp.position.set(x + 0.5, -0.5, y + 0.5);
       tmp.updateMatrix();
       floor.setMatrixAt(i, tmp.matrix);
-      floor.setColorAt(i, (x + y) % 2 ? colA : colB);
+      const k = 0.9 + (((x * 73856093) ^ (y * 19349663)) >>> 0) % 100 / 1000;
+      floor.setColorAt(i, tint.setRGB(k, k, k));
     }
   }
   floor.receiveShadow = true;
   scene.add(floor);
-  const frame = box(MAP_W + 0.8, 0.6, MAP_H + 0.8, PALETTE.border, MAP_W / 2, -0.8, MAP_H / 2);
-  frame.castShadow = false;
-  scene.add(frame);
 
   // Cámara isométrica fija que encuadra MAP_W × MAP_H.
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);

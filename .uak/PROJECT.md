@@ -9,8 +9,8 @@
 | Event / challenge | Supabase x Claude Builder Day CDMX · build & ship a working game · official URL: [To validate] |
 | Start | 2026-12-10 18:53 America/Mexico_City |
 | Official deadline | 2026-12-10 20:23 America/Mexico_City · platforms: public GitHub repo (FerVarg24/HackBandit) and/or Vercel link |
-| Freeze | 19:53 → `Freeze-Epoch: 1796953980` (uak clock) |
-| Schedule (uak clock) | design lock 19:08 (SKIPPED by human) · first claim by 19:13 · walking skeleton 19:23 · plan-B video 19:38 · freeze 19:53 · rehearsal 20:03 · internal submit 20:08 · deadline 20:23 |
+| Freeze | 20:13 → `Freeze-Epoch: 1796955180` (uak clock) |
+| Schedule (uak clock) | design lock 19:08 (SKIPPED by human) · first claim by 19:13 · walking skeleton 19:23 · plan-B video 19:38 · freeze 20:13 (moved by human from 19:53) · rehearsal 20:03 · internal submit 20:08 · deadline 20:23 |
 | Clean rehearsal / plan B | 20:03 |
 | Internal submission | 20:08 |
 | Humans | Fer (FerVarg24): everything · submission owner: Fer |
@@ -49,7 +49,7 @@ Autonomy: yes
 Auto-Merge: yes
 Review-Mode: claims
 Plan-Channel: claims
-Freeze-Epoch: 1796953980
+Freeze-Epoch: 1796955180
 Lease-Seconds: 2700
 Review-Lease-Seconds: 14400
 Events-Per-Session: 100

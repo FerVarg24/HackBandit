@@ -4,7 +4,10 @@ import {
   MAX_COINS_ON_MAP, MAX_PLAYERS, PICKUP_RADIUS, PLAYER_RADIUS, PLAYER_SPEED, STUN_ON_HIT_MS,
   type GameEngine, type GameEvent, type GameState, type InputSnapshot, type PlayerState, type Slot, type Vec2,
 } from '../shared/contract';
+import { botInput } from './bots';
+import { addHazard, dropCarried, stepHazards } from './crowd';
 import { blocked, freeSpot, LAPTOPS, OBSTACLES, SPAWNS } from './map';
+import { reopenMac, sabotage } from './sabotage';
 
 const dist2 = (a: Vec2, b: Vec2) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
 const clampX = (x: number) => Math.max(PLAYER_RADIUS, Math.min(MAP_W - PLAYER_RADIUS, x));
@@ -43,15 +46,8 @@ function hit(s: GameState, p: PlayerState, events: GameEvent[]) {
     if (d <= best) { best = d; target = o; }
   }
   if (!target) return;
-  const dropped = target.carrying;
-  target.carrying = 0;
   target.stunnedUntil = s.now + STUN_ON_HIT_MS;
-  // los commits salen volando alrededor del golpeado
-  for (let k = 0; k < dropped; k++) {
-    const a = (k / dropped) * Math.PI * 2;
-    const pos = { x: clampX(target.pos.x + Math.cos(a) * 1.2), y: clampY(target.pos.y + Math.sin(a) * 1.2) };
-    s.coins.push({ id: s.nextId++, pos: blocked(pos, s.obstacles, 0.3) ? { ...target.pos } : pos, dropped: true });
-  }
+  const dropped = dropCarried(s, target);
   events.push({ type: 'hit', by: p.slot, target: target.slot, dropped });
 }
 
@@ -78,6 +74,7 @@ export const engine: GameEngine = {
     if (state.phase !== 'playing') return events;
     state.now += dtMs;
     spawnCoins(state);
+    stepHazards(state, events);
 
     for (const p of state.players) {
       if (state.now < p.stunnedUntil || state.now < p.frozenUntil) continue;
@@ -90,6 +87,7 @@ export const engine: GameEngine = {
         events.push({ type: 'pickup', slot: p.slot, carrying: p.carrying });
       }
 
+      if (reopenMac(state, p, events)) continue;
       const lap = state.laptops[p.slot];
       if (p.carrying > 0 && dist2(lap.pos, p.pos) <= LAPTOP_RADIUS * LAPTOP_RADIUS) {
         const reason = state.now < state.wifiDownUntil ? 'wifi_down'
@@ -107,9 +105,9 @@ export const engine: GameEngine = {
     // golpes al final: las monedas tiradas no se recogen en el mismo tick
     for (const p of state.players) {
       const i = inputs[p.slot] ?? EMPTY_INPUT;
-      if (i.action && state.now >= p.hitCooldownUntil && state.now >= p.stunnedUntil && state.now >= p.frozenUntil) {
-        hit(state, p, events);
-      }
+      if (state.now < p.stunnedUntil || state.now < p.frozenUntil) continue;
+      if (i.action && state.now >= p.hitCooldownUntil) hit(state, p, events);
+      if (i.sabotage) sabotage(state, p, events);
     }
 
     if (state.now >= state.endsAt) {
@@ -122,6 +120,6 @@ export const engine: GameEngine = {
     return events;
   },
 
-  botInput(): InputSnapshot { return { ...EMPTY_INPUT }; },
-  addCrowdEvent() { return []; },
+  botInput,
+  addCrowdEvent: addHazard,
 };

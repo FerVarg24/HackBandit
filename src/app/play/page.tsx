@@ -23,14 +23,22 @@ function readSaved(key: string): string {
 }
 
 export default function PlayPage() {
-  const [name, setName] = useState(() => readSaved('mc_name'));
-  const [github, setGithub] = useState(() => readSaved('mc_github'));
+  const [name, setName] = useState('');
+  const [github, setGithub] = useState('');
   const [net, setNet] = useState<ControlNet | null>(null);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [focused, setFocused] = useState(true);
   const [info, setInfo] = useState<PrivateUpdate | null>(null);
   const pressed = useRef(new Set<InputKey>());
+
+  // localStorage solo en el cliente y después de hidratar: con un inicializador perezoso
+  // el HTML del servidor dejaba el botón Entrar `disabled` y React no lo corregía.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setName(readSaved('mc_name'));
+    setGithub(readSaved('mc_github'));
+  }, []);
 
   useEffect(() => {
     if (!net) return;
@@ -83,8 +91,8 @@ export default function PlayPage() {
       <main style={wrap(C.bg)}>
         <h1 style={{ fontSize: 40, margin: 0 }}>{E.pad} Merge Conflict</h1>
         <form onSubmit={join} style={{ display: 'grid', gap: 12, width: 'min(360px, 100%)' }}>
-          <input suppressHydrationWarning style={inp} placeholder="Tu nombre" maxLength={24} value={name} onChange={(e) => setName(e.target.value)} autoFocus />
-          <input suppressHydrationWarning style={inp} placeholder="Usuario de GitHub (opcional)" value={github} onChange={(e) => setGithub(e.target.value)} />
+          <input style={inp} placeholder="Tu nombre" maxLength={24} value={name} onChange={(e) => setName(e.target.value)} autoFocus />
+          <input style={inp} placeholder="Usuario de GitHub (opcional)" value={github} onChange={(e) => setGithub(e.target.value)} />
           <button style={btn} disabled={busy || !name.trim()}>{busy ? 'Entrando…' : 'Entrar'}</button>
           {err && <p style={{ color: C.err, margin: 0 }}>{err}</p>}
         </form>

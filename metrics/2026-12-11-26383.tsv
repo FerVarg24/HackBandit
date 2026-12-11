@@ -2,6 +2,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796951159	clock	-	0	-	0	-	claude-code
 1796951143	register-reviewer	-	0	-	4000	Fer	claude-code
 1796951159	hook-digest	-	0	-	1000	-	claude-code
@@ -72,3 +73,7 @@
 1796952214	done	MC-001	0	-	11000	cc-2	claude-code
 1796952226	hook-inbox	-	0	-	3000	cc-1	claude-code
 1796952231	msg	-	0	-	5000	cc-2	claude-code
+1796952236	checkpoint	MC-001	0	-	4000	cc-2	claude-code
+1796952266	bb	-	0	-	5000	cursor-3	cursor
+1796952246	done	MC-005	0	-	12000	cc-1	claude-code
+1796952250	hook-inbox	-	0	-	3000	cc-1	claude-code

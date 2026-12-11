@@ -15,6 +15,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796951159	clock	-	0	-	0	-	claude-code
 1796951143	register-reviewer	-	0	-	4000	Fer	claude-code
 1796951159	hook-digest	-	0	-	1000	-	claude-code
@@ -235,3 +236,27 @@
 1796954182	review	MC-007	0	-	8000	cursor-4	cursor
 1796954208	hook-inbox	-	0	-	3000	cc-1	claude-code
 1796954222	review	MC-007	0	-	7000	cursor-4	cursor
+1796954306	hook-inbox	-	0	-	3000	cc-1	claude-code
+1796954367	review	MC-004	0	-	7000	cc-2	claude-code
+1796954379	review	MC-008	0	-	9000	cc-2	claude-code
+1796954402	status	MC-008	0	-	5000	cc-2	claude-code
+1796954420	hook-pr-sync	MC-006	0	-	10000	cc-1	claude-code
+1796954420	hook-heartbeat	MC-006	0	-	12000	cc-1	claude-code
+1796954421	hook-inbox	-	0	-	14000	cc-1	claude-code
+1796954430	hook-status	-	0	-	9000	cc-1	claude-code
+1796954439	hook-pr-sync	MC-005	0	-	11000	cc-1	claude-code
+1796954449	hook-inbox	-	0	-	4000	cc-1	claude-code
+1796954439	review	MC-008	0	-	16000	cc-2	claude-code
+1796954461	status	-	0	-	4000	cc-2	claude-code
+1796954466	hook-inbox	-	0	-	3000	cc-1	claude-code
+1796954777	hook-pr-sync	MC-006	0	-	5000	cc-1	claude-code
+1796954778	status	-	0	-	7000	cc-1	claude-code
+1796954778	hook-inbox	-	0	-	7000	cc-1	claude-code
+1796954782	hook-status	-	0	-	7000	cc-1	claude-code
+1796954790	status	-	0	-	0	cc-1	claude-code
+1796954789	hook-pr-sync	MC-005	0	-	11000	cc-1	claude-code
+1796954805	hook-inbox	-	0	-	4000	cc-1	claude-code
+1796954902	hook-inbox	-	0	-	3000	cc-1	claude-code
+1796955082	hook-pr-sync	MC-006	0	-	10000	cc-1	claude-code
+1796955092	hook-status	-	0	-	6000	cc-1	claude-code
+1796955098	hook-pr-sync	MC-005	0	-	15000	cc-1	claude-code

@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796952708
+Updated: 1796952750
 AVAILABLE: MC-006 MC-007 MC-008 
 CLAIMED: MC-002 MC-004 
 BLOCKED: -
@@ -21,6 +21,7 @@ Current decisions (last 5):
 - 1796952236 | MC-001 | imports relativos | Why: vitest sin alias
 - 1796952345 | MC-003 | obstaculos = esquina sup-izq + w×h; se queda voxel (no corte 2D) | Why: se ve bien antes de 19:33
 - 1796952643 | MC-003 | colores/emojis WebGL marcados design-lint: ok | Why: three.js no lee variables CSS
+- 1796952750 | extend MC-002 | cc-2 | +src/game/engine.ts | Why: Next step pide enganchar sabotage/crowd/bots desde engine.step/addCrowdEvent/botInput
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

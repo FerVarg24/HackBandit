@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Merge Conflict 🚀
 
-## Getting Started
+Party game voxel para hackathons: junta monedas **commit**, llévalas a TU laptop para hacer **push** y gana quien tenga más commits cuando suene **DEMO TIME** (2 min). Golpea a quien cargue commits para tirárselos, córtale el internet o ciérrale la Mac. El público sabotea al líder desde su celular.
 
-First, run the development server:
+Hecho en el Supabase x Claude Builder Day CDMX (90 min).
 
+**Jugar:** `<link de Vercel>`
+
+## Cómo jugar
+1. **Pantalla grande** → abre `/host`. Muestra el lobby con los links.
+2. **Jugadores (hasta 4)** → desde su laptop abren `/play`, ponen nombre + usuario de GitHub. Bots rellenan los lugares vacíos.
+   - `WASD` / flechas: moverse · `Espacio`: golpe · `E`: sabotaje (junto a la laptop de un rival = cortar internet; si no, cerrarle la Mac al más cercano).
+3. **Público** → abre `/crowd` en el celular: 🍕 lluvia de pizza, 📶 se cae el wifi, 🧑‍⚖️ juez congela, 🔀 merge conflict. Apuntan al líder; si varios piden lo mismo a la vez, pega más fuerte. Cooldown 15 s.
+4. Cada push muestra un toast con una feature real de tu repo: Claude lee tu GitHub en el lobby ("Fer subió login con Google 🚀").
+
+Sin red: `/host?local=1` juega con el teclado de la misma pantalla contra 3 bots.
+
+## Cómo usa Supabase
+- **Realtime Broadcast**: cada control tiene su canal `control:{playerId}` y solo manda cambios de tecla; el host (autoritativo) corre la simulación y regresa updates privados a ≤ 2 Hz.
+- **Realtime Postgres Changes**: el host escucha `players` (lobby) y `crowd_events` (eventos del público).
+- **Database + RPC**: `join_match` asigna slots; `request_crowd_event` valida el cooldown por usuario y fusiona pedidos duplicados en un evento más fuerte.
+- **Edge Functions**: `github-features` lee tu repo público más reciente (README + árbol) y le pide a Claude 5–8 features para los toasts.
+- **Auth anónimo** para jugadores y público.
+
+## Desarrollo
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+cp .env.example .env.local   # URL + publishable key del proyecto Supabase
+npm run dev                  # http://localhost:3000
+npm test                     # vitest (motor del juego)
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Esquema y RPC: `supabase/migrations/`. Contrato compartido: `src/shared/contract.ts`.

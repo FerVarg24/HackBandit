@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796953424
+Updated: 1796953430
 AVAILABLE: MC-007 
 CLAIMED: MC-006 
 BLOCKED: -
@@ -11,7 +11,7 @@ CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
 MC-002 | REVIEW | cc-2 | until 1796967776
-MC-003 | REVIEW | cursor-3 | until 1796967043
+MC-003 | REVIEW | cursor-3 | until 1796967830
 MC-004 | REVIEW | cursor-4 | until 1796967369
 MC-005 | REVIEW | cc-1 | until 1796967518
 MC-006 | CLAIMED | cc-1 | until 1796955803

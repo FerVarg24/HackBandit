@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import type { CrowdEventKind, Obstacle } from '@/shared/contract';
 
 export const PALETTE = {
-  background: '#8fd3ff', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  background: '#1d1b3a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   floorA: '#fff1d6', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   floorB: '#ffe3b3', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   border: '#5b4b8a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
@@ -25,7 +25,7 @@ export const PALETTE = {
   cup: '#ffffff', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   danger: '#ff4d6d', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   light: '#ffffff', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
-  ground: '#5fa33a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
+  ground: '#8a7f6e', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   hair: '#3b2a1a', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
   eye: '#4a5bd6', // design-lint: ok (color de material WebGL; three.js no lee variables CSS)
 } as const;
@@ -171,7 +171,7 @@ export interface LaptopModel {
 /** Laptop sobre una mesita del color del slot. La tapa gira para "cerrar la Mac". */
 export function makeLaptop(color: string): LaptopModel {
   const root = new THREE.Group();
-  root.add(block(1.1, 0.44, 0.8, BLOCK.planks(), 0, 0, 0));
+  root.add(block(1.1, 0.44, 0.8, BLOCK.tableTop(), 0, 0, 0));
   root.add(box(1.12, 0.06, 0.82, color, 0, 0.44, 0));
   root.add(box(0.8, 0.05, 0.55, PALETTE.laptopOff, 0, 0.5, 0));
   const lid = new THREE.Group();
@@ -197,34 +197,80 @@ export function makeCoin(): THREE.Mesh {
   return m;
 }
 
-/** Obstáculo como rectángulo de tiles: (x, y) = esquina superior izquierda, w × h en tiles. Un bloque por tile. */
+/** Obstáculo como rectángulo de tiles: (x, y) = esquina superior izquierda, w × h en tiles. Mobiliario de venue por tile. */
 export function makeObstacle(o: Obstacle): THREE.Group {
   const g = new THREE.Group();
-  for (let ty = 0; ty < Math.ceil(o.h); ty++) {
-    for (let tx = 0; tx < Math.ceil(o.w); tx++) {
-      const x = o.x + tx + Math.min(1, o.w) / 2;
-      const z = o.y + ty + Math.min(1, o.h) / 2;
+  const cols = Math.ceil(o.w), rows = Math.ceil(o.h);
+  for (let ty = 0; ty < rows; ty++) {
+    for (let tx = 0; tx < cols; tx++) {
       const w = Math.min(1, o.w), d = Math.min(1, o.h);
+      const x = o.x + tx + w / 2;
+      const z = o.y + ty + d / 2;
+      const i = tx + ty * cols;
       switch (o.kind) {
         case 'desk': {
-          const top = BLOCK.planks();
-          g.add(block(w, 0.85, d, [top, top, BLOCK.log(), top, top, top], x, 0, z));
+          // mesa plegable blanca con patas de metal, un monitor con código y una silla metida
+          g.add(block(w, 0.08, d, BLOCK.tableTop(), x, 0.62, z));
+          g.add(block(0.06, 0.62, 0.06, BLOCK.metal(), x - w / 2 + 0.08, 0, z - d / 2 + 0.08));
+          g.add(block(0.06, 0.62, 0.06, BLOCK.metal(), x + w / 2 - 0.08, 0, z + d / 2 - 0.08));
+          const side = i % 2 ? 1 : -1;
+          g.add(block(0.08, 0.2, 0.08, BLOCK.metal(), x, 0.7, z - side * 0.15));
+          const m = BLOCK.metal();
+          const scr = side > 0 ? [m, m, m, m, BLOCK.code(), m] : [m, m, m, m, m, BLOCK.code()];
+          g.add(block(0.62, 0.38, 0.05, scr, x, 0.86, z - side * 0.15));
+          g.add(block(0.4, 0.04, 0.16, BLOCK.metal(), x, 0.7, z + side * 0.12));
           break;
         }
         case 'coffee': {
-          const c = BLOCK.cobble();
-          g.add(block(w, 1, d, [c, c, BLOCK.stone(), c, BLOCK.furnaceFront(), c], x, 0, z));
+          // barra de café: mostrador, cafetera, tazas y cajas de pizza
+          g.add(block(w, 0.9, d, [BLOCK.planks(), BLOCK.planks(), BLOCK.tableTop(), BLOCK.planks(), BLOCK.planks(), BLOCK.planks()], x, 0, z));
+          if (i === 0) {
+            const m = BLOCK.metal();
+            g.add(block(0.5, 0.6, 0.45, [m, m, m, m, BLOCK.furnaceFront(), m], x, 0.9, z));
+          } else if (i === 1) {
+            g.add(box(0.12, 0.14, 0.12, PALETTE.cup, x - 0.2, 0.9, z));
+            g.add(box(0.12, 0.14, 0.12, PALETTE.cup, x + 0.1, 0.9, z + 0.15));
+            g.add(box(0.12, 0.14, 0.12, PALETTE.cup, x + 0.15, 0.9, z - 0.2));
+          } else {
+            const p = BLOCK.pizza();
+            const c = BLOCK.planks();
+            g.add(block(0.7, 0.08, 0.7, [c, c, p, c, c, c], x, 0.9, z));
+            if (i === 2) g.add(block(0.7, 0.08, 0.7, [c, c, p, c, c, c], x, 0.98, z));
+          }
           break;
         }
         case 'plug':
-          g.add(block(w * 0.8, 0.6, d * 0.8, BLOCK.redstone(), x, 0, z));
+          // regleta con LEDs y cables saliendo
+          g.add(block(w * 0.8, 0.14, d * 0.35, BLOCK.metal(), x, 0, z));
+          for (const k of [-0.25, 0, 0.25]) g.add(box(0.08, 0.04, 0.08, PALETTE.plug, x + k, 0.14, z));
+          g.add(box(0.04, 0.03, 0.9, PALETTE.legs, x - 0.3, 0, z + 0.5));
+          g.add(box(0.04, 0.03, 0.7, PALETTE.screenDark, x + 0.3, 0, z - 0.45));
           break;
         default:
-          g.add(block(w, 1.2, d, BLOCK.bricks(), x, 0, z));
+          g.add(block(w, 1.2, d, BLOCK.wallWhite(), x, 0, z));
       }
     }
   }
   return g;
+}
+
+/** Banner de la venue (texto en canvas) para colgar en la pared. */
+export function bannerMesh(text: string, w: number, h: number): THREE.Mesh {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512; canvas.height = Math.round((512 * h) / w);
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = '#ff4d6d'; // design-lint: ok (textura WebGL)
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#ffffff'; // design-lint: ok (textura WebGL)
+  ctx.font = `bold ${Math.round(canvas.height * 0.5)}px ui-monospace, Menlo, monospace`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  textures.push(tex);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
+  return m;
 }
 
 export const HAZARD_EMOJI: Record<CrowdEventKind, string> = {
@@ -352,6 +398,41 @@ export const BLOCK = {
   emerald: () => texture('emerald', (px, r) => {
     noise('#17dd62', 0.15)(px, r); // design-lint: ok (textura WebGL)
     for (let i = 0; i < 16; i++) { px(i, 0, '#8dffb8'); px(0, i, '#8dffb8'); px(i, 15, '#0a7a35'); px(15, i, '#0a7a35'); } // design-lint: ok (textura WebGL)
+  }),
+  carpet: () => texture('carpet', (px, r) => {
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const tile = ((x >> 3) + (y >> 3)) % 2 ? '#3b4a6b' : '#34425f'; // design-lint: ok (textura WebGL)
+      px(x, y, shade(tile, 0.9 + r() * 0.2));
+    }
+  }),
+  concrete: () => texture('concrete', noise('#9a9a9a', 0.08)), // design-lint: ok (textura WebGL)
+  wallWhite: () => texture('wallWhite', (px, r) => {
+    noise('#e8e4da', 0.05)(px, r); // design-lint: ok (textura WebGL)
+    for (let x = 0; x < 16; x++) { px(x, 14, '#6b6b6b'); px(x, 15, '#6b6b6b'); } // design-lint: ok (textura WebGL)
+  }),
+  window: () => texture('window', (px, r) => {
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const frame = x === 0 || x === 15 || y === 0 || y === 15 || x === 7 || x === 8 || y === 7;
+      px(x, y, frame ? '#d9d9d9' : shade(y < 7 ? '#2a3a7a' : '#1c2858', 0.9 + r() * 0.2)); // design-lint: ok (textura WebGL)
+    }
+    px(3, 3, '#ffffff'); px(12, 2, '#fff6a8'); px(10, 11, '#ffffff'); // design-lint: ok (textura WebGL)
+  }),
+  tableTop: () => texture('tableTop', (px, r) => {
+    noise('#f2f2ee', 0.04)(px, r); // design-lint: ok (textura WebGL)
+    for (let i = 0; i < 16; i++) { px(i, 0, '#c9c9c4'); px(0, i, '#c9c9c4'); } // design-lint: ok (textura WebGL)
+  }),
+  metal: () => texture('metal', noise('#5d6170', 0.08)), // design-lint: ok (textura WebGL)
+  code: () => texture('code', (px, r) => {
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) px(x, y, '#0d1117'); // design-lint: ok (textura WebGL)
+    const cols = ['#ff7b72', '#79c0ff', '#a5d6ff', '#7ee787', '#d2a8ff']; // design-lint: ok (textura WebGL)
+    for (let y = 2; y < 15; y += 2) {
+      let x = 1 + ((r() * 3) | 0);
+      while (x < 14) { const len = 1 + ((r() * 4) | 0); const c = cols[(r() * cols.length) | 0]; for (let k = 0; k < len && x < 15; k++) px(x++, y, c); x++; }
+    }
+  }),
+  pizza: () => texture('pizza', (px, r) => {
+    noise('#d9a066', 0.08)(px, r); // design-lint: ok (textura WebGL)
+    for (let y = 3; y < 13; y++) for (let x = 3; x < 13; x++) px(x, y, (x + y) % 5 === 0 ? '#b33a2a' : '#f4c95d'); // design-lint: ok (textura WebGL)
   }),
   bricks: () => texture('bricks', (px, r) => {
     for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {

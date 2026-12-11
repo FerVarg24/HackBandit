@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { CROWD_ANNOUNCE_MS, MAP_H, MAP_W, SLOT_COLORS, type GameState, type Slot } from '@/shared/contract';
 import {
-  BLOCK, MAX_STACK, PALETTE, disposeModels, makeCharacter, makeCoin, makeHazard, makeLaptop, makeObstacle,
+  BLOCK, MAX_STACK, PALETTE, bannerMesh, block, disposeModels, makeCharacter, makeCoin, makeHazard, makeLaptop, makeObstacle,
   type CharacterModel, type HazardModel, type LaptopModel,
 } from './models';
 
@@ -45,10 +45,10 @@ export function mountScene(el: HTMLElement): SceneHandle {
   sun.shadow.bias = -0.0005;
   scene.add(sun, sun.target);
 
-  // Piso: un bloque de pasto por tile (costados de tierra), con leve variación de tono.
-  const side = BLOCK.grassSide();
+  // Piso: alfombra de venue por tile (costados de concreto), con leve variación de tono.
+  const side = BLOCK.concrete();
   const floor = new THREE.InstancedMesh(
-    new THREE.BoxGeometry(1, 1, 1), [side, side, BLOCK.grassTop(), BLOCK.dirt(), side, side], MAP_W * MAP_H,
+    new THREE.BoxGeometry(1, 1, 1), [side, side, BLOCK.carpet(), side, side, side], MAP_W * MAP_H,
   );
   const tmp = new THREE.Object3D();
   const tint = new THREE.Color();
@@ -64,13 +64,28 @@ export function mountScene(el: HTMLElement): SceneHandle {
   floor.receiveShadow = true;
   scene.add(floor);
 
+  // Paredes del fondo (fuera del mapa jugable): blancas con ventanas, banner y pantalla de proyector.
+  const WALL_H = 2.4;
+  for (let x = 0; x < MAP_W; x++) {
+    scene.add(block(1, WALL_H, 0.4, x % 4 === 2 ? [BLOCK.wallWhite(), BLOCK.wallWhite(), BLOCK.wallWhite(), BLOCK.wallWhite(), BLOCK.window(), BLOCK.wallWhite()] : BLOCK.wallWhite(), x + 0.5, -1, -0.2));
+  }
+  for (let z = 0; z < MAP_H; z++) {
+    scene.add(block(0.4, WALL_H, 1, z % 4 === 2 ? [BLOCK.window(), BLOCK.wallWhite(), BLOCK.wallWhite(), BLOCK.wallWhite(), BLOCK.wallWhite(), BLOCK.wallWhite()] : BLOCK.wallWhite(), -0.2, -1, z + 0.5));
+  }
+  scene.add(block(0.4, WALL_H, 0.4, BLOCK.wallWhite(), -0.2, -1, -0.2));
+  const banner = bannerMesh('HACKATHON · MERGE CONFLICT', 9, 0.7);
+  banner.position.set(MAP_W / 2, 1.05, 0.01);
+  scene.add(banner);
+  const projector = block(0.04, 1.1, 4, [BLOCK.code(), BLOCK.metal(), BLOCK.metal(), BLOCK.metal(), BLOCK.metal(), BLOCK.metal()], 0.03, 0.15, MAP_H / 2);
+  scene.add(projector);
+
   // Cámara isométrica fija que encuadra MAP_W × MAP_H.
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
   const center = new THREE.Vector3(MAP_W / 2, 0, MAP_H / 2);
   camera.position.set(center.x + 20, 22, center.z + 20);
   camera.lookAt(center);
   camera.updateMatrixWorld();
-  const corners = [0, MAP_W].flatMap((x) => [0, MAP_H].flatMap((z) => [-0.8, 2].map((y) => new THREE.Vector3(x, y, z))));
+  const corners = [-0.4, MAP_W].flatMap((x) => [-0.4, MAP_H].flatMap((z) => [-1, 2.4].map((y) => new THREE.Vector3(x, y, z))));
   const view = camera.matrixWorldInverse;
   const pts = corners.map((c) => c.clone().applyMatrix4(view));
   const minX = Math.min(...pts.map((p) => p.x)), maxX = Math.max(...pts.map((p) => p.x));

@@ -8,3 +8,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796952643 | MC-003 | colores/emojis WebGL marcados design-lint: ok | Why: three.js no lee variables CSS
 - 1796952750 | extend MC-002 | cc-2 | +src/game/engine.ts | Why: Next step pide enganchar sabotage/crowd/bots desde engine.step/addCrowdEvent/botInput
 - 1796952969 | MC-004 | 2D SVG board until MC-003 scene; HostView contract for MC-008 | Why: no scene or useHostGame yet
+- 1796953036 | MC-002 | dropCarried compartido en crowd.ts; node_modules real (symlink rompe Turbopack) | Why: monedas dentro de obstáculos atoraban bots

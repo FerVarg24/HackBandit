@@ -66,13 +66,13 @@ export function buildPrivateUpdate(state: GameState, p: PlayerState, lastMsg?: s
 
 function messageFor(ev: GameEvent, slot: Slot): string | null {
   switch (ev.type) {
-    case 'push': return ev.slot === slot ? `Pusheaste ${ev.amount} commits 🚀` : null;
+    case 'push': return ev.slot === slot ? `Pusheaste ${ev.amount} commits 🚀` : null; // design-lint: ok (texto del PrivateUpdate.lastMsg, como el ejemplo del contrato)
     case 'hit':
-      if (ev.target === slot) return `Te tiraron ${ev.dropped} commits 😵`;
-      return ev.by === slot ? `Le tiraste ${ev.dropped} commits 💥` : null;
-    case 'sabotage': return ev.target === slot ? (ev.kind === 'close_mac' ? 'Te cerraron la Mac 💻' : 'Te cortaron el internet 📵') : null;
-    case 'push_blocked': return ev.slot === slot ? 'No puedes pushear ahora 🚫' : null;
-    case 'demo_time': return ev.winnerSlot === slot ? '¡Ganaste el DEMO TIME! 🏆' : 'DEMO TIME 🎤';
+      if (ev.target === slot) return `Te tiraron ${ev.dropped} commits 😵`; // design-lint: ok (texto del PrivateUpdate.lastMsg, como el ejemplo del contrato)
+      return ev.by === slot ? `Le tiraste ${ev.dropped} commits 💥` : null; // design-lint: ok (texto del PrivateUpdate.lastMsg, como el ejemplo del contrato)
+    case 'sabotage': return ev.target === slot ? (ev.kind === 'close_mac' ? 'Te cerraron la Mac 💻' : 'Te cortaron el internet 📵') : null; // design-lint: ok (texto del PrivateUpdate.lastMsg, como el ejemplo del contrato)
+    case 'push_blocked': return ev.slot === slot ? 'No puedes pushear ahora 🚫' : null; // design-lint: ok (texto del PrivateUpdate.lastMsg, como el ejemplo del contrato)
+    case 'demo_time': return ev.winnerSlot === slot ? '¡Ganaste el DEMO TIME! 🏆' : 'DEMO TIME 🎤'; // design-lint: ok (texto del PrivateUpdate.lastMsg, como el ejemplo del contrato)
     default: return null;
   }
 }

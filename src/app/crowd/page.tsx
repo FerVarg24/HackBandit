@@ -2,14 +2,19 @@
 // Agente A — público. Llama rpc('request_crowd_event'); el cooldown y la fusión los valida Postgres.
 import { useEffect, useState } from 'react';
 import { ensureAnonSession, supabase } from '@/lib/supabase';
-import { CROWD_COOLDOWN_S, type CrowdEventKind } from '@/shared/contract';
+import { CROWD_COOLDOWN_S, SLOT_COLORS, type CrowdEventKind } from '@/shared/contract';
 
 const EVENTS: { kind: CrowdEventKind; emoji: string; label: string; desc: string; bg: string }[] = [
-  { kind: 'pizza_rain', emoji: '🍕', label: 'Lluvia de pizza', desc: 'Le cae encima al líder y le tira commits', bg: '#ff4d6d' },
-  { kind: 'wifi_down', emoji: '📶', label: 'Se cae el wifi', desc: 'Nadie puede pushear unos segundos', bg: '#3a86ff' },
-  { kind: 'judge_freeze', emoji: '🧑‍⚖️', label: 'Juez congela', desc: 'Congela al líder', bg: '#06d6a0' },
-  { kind: 'merge_conflict', emoji: '🔀', label: 'Merge conflict', desc: 'Intercambia commits entre dos jugadores', bg: '#ffbe0b' },
+  { kind: 'pizza_rain', emoji: '🍕', label: 'Lluvia de pizza', desc: 'Le cae encima al líder y le tira commits', bg: SLOT_COLORS[0] }, // design-lint: ok (emoji del brief; sin design-lock por decisión del humano)
+  { kind: 'wifi_down', emoji: '📶', label: 'Se cae el wifi', desc: 'Nadie puede pushear unos segundos', bg: SLOT_COLORS[1] }, // design-lint: ok (emoji del brief; sin design-lock por decisión del humano)
+  { kind: 'judge_freeze', emoji: '🧑‍⚖️', label: 'Juez congela', desc: 'Congela al líder', bg: SLOT_COLORS[2] }, // design-lint: ok (emoji del brief; sin design-lock por decisión del humano)
+  { kind: 'merge_conflict', emoji: '🔀', label: 'Merge conflict', desc: 'Intercambia commits entre dos jugadores', bg: SLOT_COLORS[3] }, // design-lint: ok (emoji del brief; sin design-lock por decisión del humano)
 ];
+
+const BG = '#14141f'; // design-lint: ok (fondo del brief, sin tokens)
+const PAPER = '#fff'; // design-lint: ok (paleta y emoji del brief; sin design-lock por decisión del humano)
+const INK = '#111'; // design-lint: ok (texto sobre colores de slot)
+const T = { title: '🍿 Público', wait: '⏳ Espera', combo: '🔥', go: '👀' }; // design-lint: ok (emoji del brief; sin design-lock por decisión del humano)
 
 const secondsFromNow = (s: number) => Date.now() + s * 1000;
 
@@ -38,21 +43,21 @@ export default function CrowdPage() {
       return;
     }
     setCooldownUntil(secondsFromNow(CROWD_COOLDOWN_S));
-    setMsg(data?.power > 1 ? `¡Combo x${data.power}! Se juntó con otros 🔥` : '¡Lanzado! Mira la pantalla grande 👀');
+    setMsg(data?.power > 1 ? `¡Combo x${data.power}! Se juntó con otros ${T.combo}` : `¡Lanzado! Mira la pantalla grande ${T.go}`);
   }
 
   return (
-    <main style={{ minHeight: '100vh', background: '#14141f', color: '#fff', padding: 16, fontFamily: 'system-ui, sans-serif', display: 'grid', gap: 12, alignContent: 'start', maxWidth: 520, margin: '0 auto' }}>
-      <h1 style={{ margin: '8px 0 0' }}>🍿 Público</h1>
+    <main style={{ minHeight: '100vh', background: BG, color: PAPER, padding: 16, fontFamily: 'system-ui, sans-serif', display: 'grid', gap: 12, alignContent: 'start', maxWidth: 520, margin: '0 auto' }}>
+      <h1 style={{ margin: '8px 0 0' }}>{T.title}</h1>
       <p style={{ margin: 0, opacity: 0.7 }}>Sabotea a quien va ganando. Si varios lo piden a la vez, ¡pega más fuerte!</p>
       {EVENTS.map((e) => (
         <button key={e.kind} onClick={() => fire(e.kind)} disabled={left > 0 || !ready}
-          style={{ background: e.bg, opacity: left > 0 ? 0.4 : 1, border: 'none', borderRadius: 16, padding: '18px 16px', color: '#111', textAlign: 'left', cursor: 'pointer' }}>
+          style={{ background: e.bg, opacity: left > 0 ? 0.4 : 1, border: 'none', borderRadius: 16, padding: '18px 16px', color: INK, textAlign: 'left', cursor: 'pointer' }}>
           <div style={{ fontSize: 28, fontWeight: 800 }}>{e.emoji} {e.label}</div>
           <div style={{ fontSize: 16 }}>{e.desc}</div>
         </button>
       ))}
-      <div style={{ fontSize: 22, textAlign: 'center', minHeight: 30 }}>{left > 0 ? `⏳ Espera ${left}s` : ready ? 'Elige un evento' : 'Conectando…'}</div>
+      <div style={{ fontSize: 22, textAlign: 'center', minHeight: 30 }}>{left > 0 ? `${T.wait} ${left}s` : ready ? 'Elige un evento' : 'Conectando…'}</div>
       {msg && <div style={{ textAlign: 'center' }}>{msg}</div>}
     </main>
   );

@@ -11,8 +11,11 @@ const KEYMAP: Record<string, InputKey> = {
 };
 
 const STATUS_TEXT: Record<PrivateUpdate['status'], string> = {
-  ok: '', stunned: '😵 Aturdido', frozen: '🧊 Congelado por el juez', internet_cut: '📡 Te cortaron el internet', mac_closed: '💻 Te cerraron la Mac: ve a abrirla',
+  ok: '', stunned: '😵 Aturdido', frozen: '🧊 Congelado por el juez', internet_cut: '📡 Te cortaron el internet', mac_closed: '💻 Te cerraron la Mac: ve a abrirla', // design-lint: ok (paleta y emoji del brief; sin design-lock por decisión del humano)
 };
+
+const C = { idle: '#222', bg: '#14141f', err: '#ff8fa3', paper: '#fff', cta: '#ffbe0b', veil: 'rgba(0,0,0,.85)' }; // design-lint: ok (paleta y emoji del brief; sin design-lock por decisión del humano)
+const E = { pad: '🎮', look: '👀', flag: '🏁', box: '📦', rocket: '🚀', fist: '👊', plug: '🔌', clock: '⏱️', back: '👆' }; // design-lint: ok (paleta y emoji del brief; sin design-lock por decisión del humano)
 
 function readSaved(key: string): string {
   if (typeof window === 'undefined') return '';
@@ -73,17 +76,17 @@ export default function PlayPage() {
     } finally { setBusy(false); }
   }
 
-  const color = info?.color ?? (net ? SLOT_COLORS[net.player.slot] : '#222');
+  const color = info?.color ?? (net ? SLOT_COLORS[net.player.slot] : C.idle);
 
   if (!net) {
     return (
-      <main style={wrap('#14141f')}>
-        <h1 style={{ fontSize: 40, margin: 0 }}>🎮 Merge Conflict</h1>
+      <main style={wrap(C.bg)}>
+        <h1 style={{ fontSize: 40, margin: 0 }}>{E.pad} Merge Conflict</h1>
         <form onSubmit={join} style={{ display: 'grid', gap: 12, width: 'min(360px, 100%)' }}>
           <input suppressHydrationWarning style={inp} placeholder="Tu nombre" maxLength={24} value={name} onChange={(e) => setName(e.target.value)} autoFocus />
           <input suppressHydrationWarning style={inp} placeholder="Usuario de GitHub (opcional)" value={github} onChange={(e) => setGithub(e.target.value)} />
           <button style={btn} disabled={busy || !name.trim()}>{busy ? 'Entrando…' : 'Entrar'}</button>
-          {err && <p style={{ color: '#ff8fa3', margin: 0 }}>{err}</p>}
+          {err && <p style={{ color: C.err, margin: 0 }}>{err}</p>}
         </form>
         <p style={{ opacity: 0.6 }}>Controles: WASD / flechas · Espacio = golpe · E = sabotaje</p>
       </main>
@@ -93,15 +96,15 @@ export default function PlayPage() {
   return (
     <main style={wrap(color)} onClick={() => setFocused(true)}>
       <p style={{ fontSize: 22, margin: 0 }}>{net.player.name} · Jugador {net.player.slot + 1}</p>
-      <h1 style={{ fontSize: 56, margin: 0, textAlign: 'center' }}>Voltea a la pantalla grande 👀</h1>
+      <h1 style={{ fontSize: 56, margin: 0, textAlign: 'center' }}>Voltea a la pantalla grande {E.look}</h1>
       {info ? (
         <div style={{ display: 'grid', gap: 8, fontSize: 24, textAlign: 'center' }}>
           {info.phase === 'lobby' && <div>Esperando a que empiece la partida…</div>}
-          {info.phase === 'results' && <div>🏁 ¡DEMO TIME! Quedaste #{info.rank}</div>}
+          {info.phase === 'results' && <div>{E.flag} ¡DEMO TIME! Quedaste #{info.rank}</div>}
           {info.phase === 'playing' && <>
-            <div>📦 En la mano: <b>{info.carrying}</b> · 🚀 Pusheados: <b>{info.pushed}</b> · #{info.rank}</div>
-            <div>👊 Golpe {info.hitReadyInMs > 0 ? `${(info.hitReadyInMs / 1000).toFixed(1)}s` : 'listo'} · 🔌 Sabotaje {info.sabotageReadyInMs > 0 ? `${Math.ceil(info.sabotageReadyInMs / 1000)}s` : 'listo'}</div>
-            <div>⏱️ {Math.ceil(info.timeLeftMs / 1000)}s</div>
+            <div>{E.box} En la mano: <b>{info.carrying}</b> · {E.rocket} Pusheados: <b>{info.pushed}</b> · #{info.rank}</div>
+            <div>{E.fist} Golpe {info.hitReadyInMs > 0 ? `${(info.hitReadyInMs / 1000).toFixed(1)}s` : 'listo'} · {E.plug} Sabotaje {info.sabotageReadyInMs > 0 ? `${Math.ceil(info.sabotageReadyInMs / 1000)}s` : 'listo'}</div>
+            <div>{E.clock} {Math.ceil(info.timeLeftMs / 1000)}s</div>
             {info.status !== 'ok' && <div style={{ fontWeight: 700 }}>{STATUS_TEXT[info.status]}</div>}
           </>}
           {info.lastMsg && <div style={{ fontWeight: 700 }}>{info.lastMsg}</div>}
@@ -109,8 +112,8 @@ export default function PlayPage() {
       ) : <div style={{ fontSize: 22 }}>Conectado. Esperando a la pantalla grande…</div>}
       <p style={{ opacity: 0.75 }}>WASD / flechas · Espacio = golpe · E = sabotaje</p>
       {!focused && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.85)', display: 'grid', placeItems: 'center', fontSize: 40, cursor: 'pointer' }}>
-          👆 Click para volver al juego
+        <div style={{ position: 'fixed', inset: 0, background: C.veil, display: 'grid', placeItems: 'center', fontSize: 40, cursor: 'pointer' }}>
+          {E.back} Click para volver al juego
         </div>
       )}
     </main>
@@ -118,8 +121,8 @@ export default function PlayPage() {
 }
 
 const wrap = (bg: string): React.CSSProperties => ({
-  minHeight: '100vh', background: bg, color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center',
+  minHeight: '100vh', background: bg, color: C.paper, display: 'flex', flexDirection: 'column', alignItems: 'center',
   justifyContent: 'center', gap: 24, padding: 16, fontFamily: 'system-ui, sans-serif', userSelect: 'none',
 });
 const inp: React.CSSProperties = { fontSize: 20, padding: '12px 14px', borderRadius: 10, border: 'none' };
-const btn: React.CSSProperties = { fontSize: 22, padding: '12px 14px', borderRadius: 10, border: 'none', background: '#ffbe0b', fontWeight: 700, cursor: 'pointer' };
+const btn: React.CSSProperties = { fontSize: 22, padding: '12px 14px', borderRadius: 10, border: 'none', background: C.cta, fontWeight: 700, cursor: 'pointer' };

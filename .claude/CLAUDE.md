@@ -33,3 +33,7 @@ Load `.uak/docs/` only when `AGENTS.md` §7 or your mode says so. Minimal contex
 
 ## When compacting
 Keep only: ID, branch, worktree, exact next step, pending criteria, failures with exact errors, verify commands, decisions and unanswered inbox. Drop command output, diffs and explorations.
+
+## Project notes
+- Next.js 16.5: APIs differ from training data; read `node_modules/next/dist/docs/` before writing Next code.
+- Shared contract: `src/shared/contract.ts` (change only via MC-008 owner).

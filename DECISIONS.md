@@ -12,3 +12,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796953163 | MC-008 | logica pura exportada; hostNet por import dinamico | Why: vitest sin alias @/ y sin Supabase en tests
 - 1796954021 | MC-007 | claude-opus-5-5 effort low + fallbacks default; imports relativos a src | Why: un solo parser compartido
 - 1796955354 | deadline freeze/event/1796955180 | FREEZE_DEMO_FIXES_ONLY | New claims only with Freeze-Allowed: yes; respect authorization.
+- 1796955859 | MC-009 | follow-up of MC-003 by cc-2: Estilo Minecraft: texturas pixeladas, bloques de pasto/tierra/madera y personajes tipo Steve | Why: same Paths, no scope change
